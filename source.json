@@ -22,7 +22,7 @@
         {
           "version": "1.0.0",
           "buildVersion": "263361922",
-          "date": "2026-12-05",
+          "date": "2026-12-04T20:00:00Z",
           "localizedDescription": "1.0.0 — 自动同步自上游 Release。",
           "downloadURL": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263361922-ios.ipa",
           "size": 47329695,
@@ -45,7 +45,7 @@
         {
           "version": "5.8.1",
           "buildVersion": "1",
-          "date": "2026-12-05",
+          "date": "2026-12-04T20:00:00Z",
           "localizedDescription": "5.8.1 — 自动同步自上游 Release。",
           "downloadURL": "https://github.com/whykang/ssts--Android/releases/download/v5.8/ssts-ios-5.8.1-unsigned.ipa",
           "size": 8134037,
