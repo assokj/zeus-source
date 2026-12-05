@@ -1,5 +1,3 @@
-# README
-
 # 自己建源完整步骤（Zeus / SideStore 通用）
 
 给 Zeus 用的自动更新源，已配好两个 App：**糖葫芦Haw**、**随身听书**。
@@ -11,7 +9,7 @@
 
 你之前建的 `assokj/zeus-source` 仓库直接用，别删。
 
-打开 [https://github.com/assokj/zeus-source](https://github.com/assokj/zeus-source) ，点 **Add file → Upload files**，
+打开 https://github.com/assokj/zeus-source ，点 **Add file → Upload files**，
 把这个文件夹里的**全部文件**拖进去，包括两个隐藏目录：
 
 ```
@@ -51,7 +49,7 @@ icons/                                ← 隐藏目录（备用，可传可不�
 https://assokj.github.io/zeus-source/source.json
 ```
 
-1. 添加后下拉刷新，应该能看到 **糖葫芦Haw** 和 **随身听书** 两个 App。
+3. 添加后下拉刷新，应该能看到 **糖葫芦Haw** 和 **随身听书** 两个 App。
 
 ---
 
