@@ -83,7 +83,10 @@ def main():
                     print(f"skip {bid}: no ipa asset")
                     continue
 
-                dl = asset["browser_download_url"]
+                raw_dl = asset["browser_download_url"]
+                # 下载走国内加速镜像（直连 GitHub 慢）
+                PROXY = "https://gh-proxy.com/"
+                dl = PROXY + raw_dl
                 app = apps[bid]
                 versions = app.get("versions", [])
                 if versions and versions[0].get("downloadURL") == dl:
@@ -91,7 +94,8 @@ def main():
                     continue
 
                 # 下载链接变了就算更新（覆盖"版本号不变但构建号变"的滚动更新）
-                meta = read_ipa_meta(dl, tmpdir)
+                # 读 IPA 元数据时走原始直链（脚本在境外，直连更快更稳）
+                meta = read_ipa_meta(raw_dl, tmpdir)
                 if not meta:
                     print(f"skip {bid}: cannot read ipa")
                     continue
