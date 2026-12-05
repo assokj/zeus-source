@@ -24,10 +24,10 @@
       "versions": [
         {
           "version": "1.0.0",
-          "buildVersion": "263361922",
+          "buildVersion": "263390814",
           "date": "2026-12-04T20:00:00Z",
           "localizedDescription": "## 糖葫芦Haw (THLRedLook) v1.0.0 正式发布\n\n> 🕒 **最近滚动更新**：2026-12-05 08:27 (北京时间) · **最新构建号**：`Build 263390814` · **Git 提交**：`837c32b0234afd83ff47180d6fb6121a5a1f0fca`\n> 💡 *本项目采用持续集成，每次提交均自动构建各端安装包并更新发布。若页面缓存显示较早时间，请以本说明和安装包构建号为准。*\n\n全平台独立运行的短剧与流媒体聚合播放器，内置官方标准规范的数据源，支持端侧独立解析与在线播放。无需注册登录，开箱即用。\n\n### 📦 最新跨平台安装包直接下载（Build 263390814）\n\n#### 📱 Android (手机 / 平板 / 电视盒子)\n- [THLRedLook-1.0.0+263390814-arm64-v8a.apk](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263390814-arm64-v8a.apk)（绝大多数现代 64 位手机与平板设备（**推荐**））\n- [THLRedLook-1.0.0+263390814-armeabi-v7a.apk](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263390814-armeabi-v7a.apk)（较老的 32 位手机或部分电视盒子）\n- [THLRedLook-1.0.0+263390814-x86_64.apk](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263390814-x86_64.apk)（PC 端 Android 模拟器）\n\n#### 🖥️ Windows (桌面端)\n- [THLRedLook-1.0.0+263390815-windows-x64.zip](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263390815-windows-x64.zip)（Windows 10 / 11 64 位绿色免安装压缩包，已内置完整 VC++ 运行库，解压后双击 `THLRedLook\\THLRedLook.exe` 即可直接运行）\n\n#### 💻 macOS (Mac 电脑)\n- [THLRedLook-1.0.0+263390814-macos.dmg](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263390814-macos.dmg)（macOS 原生磁盘映像安装包，双击打开后拖拽至 Applications 即可安装）\n\n#### 🍏 iOS (iPhone / iPad)\n…",
-          "downloadURL": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263361922-ios.ipa",
+          "downloadURL": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263390814-ios.ipa",
           "size": 47329695,
           "minOSVersion": "15.1"
         }

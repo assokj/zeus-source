@@ -90,6 +90,7 @@ def main():
                     print(f"unchanged: {bid} ({versions[0].get('version')})")
                     continue
 
+                # 下载链接变了就算更新（覆盖"版本号不变但构建号变"的滚动更新）
                 meta = read_ipa_meta(dl, tmpdir)
                 if not meta:
                     print(f"skip {bid}: cannot read ipa")
@@ -113,11 +114,10 @@ def main():
                     "size": asset.get("size", 0),
                     "minOSVersion": meta["minOS"],
                 }
-                if not any(v.get("version") == new_ver["version"] and v.get("buildVersion") == new_ver["buildVersion"] for v in versions):
-                    app["versions"] = [new_ver] + versions
-                    app["versions"] = app["versions"][:5]  # 只保留最近 5 个版本
-                    changed = True
-                    print(f"updated: {bid} -> {new_ver['version']} ({dl})")
+                # 滚动更新源：上游会删除旧 IPA，旧链接会失效，只保留最新版本
+                app["versions"] = [new_ver]
+                changed = True
+                print(f"updated: {bid} -> {new_ver['version']} build {new_ver['buildVersion']} ({dl})")
             except Exception as e:
                 print(f"error {bid}: {e}")
 
