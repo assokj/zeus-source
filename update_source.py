@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""
+自动更新侧载源（新版 AltStore 源格式）：
+- 跟踪配置中的 GitHub 仓库 Release
+- 找到 iOS 的 .ipa 资产
+- 下载 IPA，读取 Info.plist 拿到真实版本 / build / 最低系统
+- 有新版本则在 app 的 versions 数组头部插入新版本记录
+
+由 GitHub Actions 每 6 小时运行一次。
+"""
+import json, os, re, shutil, tempfile, urllib.request, zipfile, plistlib
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / "source.json"
+
+# 要跟踪的仓库：键是 source.json 里的 bundleIdentifier，值是 GitHub 的 owner/repo
+APPS = {
+    "com.never88gone.redlook": "never88gone/THLRedGuo",
+    "com.wang.ssts": "whykang/ssts--Android",
+}
+UA = {"User-Agent": "Mozilla/5.0 (sideload-source-updater)"}
+
+
+def gh_api(url):
+    req = urllib.request.Request(url, headers=UA)
+    token = os.environ.get("GITHUB_TOKEN", "")
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def pick_ipa(release):
+    assets = release.get("assets", [])
+    for a in assets:
+        n = a["name"].lower()
+        if n.endswith(".ipa") and "ios" in n and "tvos" not in n:
+            return a
+    for a in assets:
+        if a["name"].lower().endswith(".ipa"):
+            return a
+    return None
+
+
+def read_ipa_meta(url, tmpdir):
+    ipa_path = Path(tmpdir) / "app.ipa"
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=180) as r, open(ipa_path, "wb") as f:
+        shutil.copyfileobj(r, f)
+    with zipfile.ZipFile(ipa_path) as z:
+        pl = next((n for n in z.namelist() if re.match(r"^Payload/[^/]+\.app/Info\.plist$", n)), None)
+        if not pl:
+            return None
+        info = plistlib.loads(z.read(pl))
+        return {
+            "short": info.get("CFBundleShortVersionString", ""),
+            "build": info.get("CFBundleVersion", ""),
+            "minOS": info.get("MinimumOSVersion", ""),
+        }
+
+
+def main():
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    apps = {a["bundleIdentifier"]: a for a in data.get("apps", [])}
+    changed = False
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        for bid, repo in APPS.items():
+            if bid not in apps:
+                print(f"skip: {bid} not in source.json")
+                continue
+            try:
+                releases = gh_api(f"https://api.github.com/repos/{repo}/releases?per_page=10")
+                target = asset = None
+                for rel in releases:
+                    a = pick_ipa(rel)
+                    if a:
+                        target, asset = rel, a
+                        break
+                if not asset:
+                    print(f"skip {bid}: no ipa asset")
+                    continue
+
+                dl = asset["browser_download_url"]
+                app = apps[bid]
+                versions = app.get("versions", [])
+                if versions and versions[0].get("downloadURL") == dl:
+                    print(f"unchanged: {bid} ({versions[0].get('version')})")
+                    continue
+
+                meta = read_ipa_meta(dl, tmpdir)
+                if not meta:
+                    print(f"skip {bid}: cannot read ipa")
+                    continue
+
+                new_ver = {
+                    "version": meta["short"],
+                    "buildVersion": meta["build"],
+                    "date": date.today().isoformat(),
+                    "localizedDescription": f"{meta['short']} (Build {meta['build']}) — 自动同步自上游 Release。",
+                    "downloadURL": dl,
+                    "size": asset.get("size", 0),
+                    "minOSVersion": meta["minOS"],
+                }
+                if not any(v.get("version") == new_ver["version"] and v.get("buildVersion") == new_ver["buildVersion"] for v in versions):
+                    app["versions"] = [new_ver] + versions
+                    app["versions"] = app["versions"][:5]  # 只保留最近 5 个版本
+                    changed = True
+                    print(f"updated: {bid} -> {new_ver['version']} ({dl})")
+            except Exception as e:
+                print(f"error {bid}: {e}")
+
+    if changed:
+        SOURCE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("source.json written.")
+    else:
+        print("no changes.")
+
+
+if __name__ == "__main__":
+    main()

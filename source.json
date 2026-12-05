@@ -1,0 +1,57 @@
+{
+  "name": "我的侧载源",
+  "identifier": "com.my.sideload.source",
+  "sourceURL": "https://assokj.github.io/zeus-source/source.json",
+  "subtitle": "糖葫芦 / 随身听书 自动更新源",
+  "description": "自动跟踪上游 GitHub Release 更新，无需手动下载 IPA。",
+  "iconURL": "https://github.com/assokj.png",
+  "website": "https://github.com/assokj/zeus-source",
+  "apps": [
+    {
+      "bundleIdentifier": "com.never88gone.redlook",
+      "name": "糖葫芦Haw",
+      "developerName": "never88gone",
+      "subtitle": "糖葫芦 Haw iOS 版",
+      "localizedDescription": "糖葫芦 Haw iOS 版，自动跟踪上游更新。",
+      "iconURL": "https://github.com/never88gone.png",
+      "tintColor": "#E44D4D",
+      "category": "utilities",
+      "screenshots": [],
+      "appPermissions": {"entitlements": [], "privacy": {}},
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildVersion": "263361922",
+          "date": "2026-12-05",
+          "localizedDescription": "1.0.0 — 自动同步自上游 Release。",
+          "downloadURL": "https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263361922-ios.ipa",
+          "size": 47329695,
+          "minOSVersion": "15.1"
+        }
+      ]
+    },
+    {
+      "bundleIdentifier": "com.wang.ssts",
+      "name": "随身听书",
+      "developerName": "whykang",
+      "subtitle": "随身听书 iOS 版",
+      "localizedDescription": "随身听书 iOS 版，自动跟踪上游更新。",
+      "iconURL": "https://github.com/whykang.png",
+      "tintColor": "#4A90D9",
+      "category": "books",
+      "screenshots": [],
+      "appPermissions": {"entitlements": [], "privacy": {}},
+      "versions": [
+        {
+          "version": "5.8.1",
+          "buildVersion": "1",
+          "date": "2026-12-05",
+          "localizedDescription": "5.8.1 — 自动同步自上游 Release。",
+          "downloadURL": "https://github.com/whykang/ssts--Android/releases/download/v5.8/ssts-ios-5.8.1-unsigned.ipa",
+          "size": 8134037,
+          "minOSVersion": "15.0"
+        }
+      ]
+    }
+  ]
+}
