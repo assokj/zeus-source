@@ -9,7 +9,7 @@
 由 GitHub Actions 每 6 小时运行一次。
 """
 import json, os, re, shutil, tempfile, urllib.request, zipfile, plistlib
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -95,11 +95,20 @@ def main():
                     print(f"skip {bid}: cannot read ipa")
                     continue
 
+                # 同步上游更新日志（release 说明），去掉图片语法，截断到 1500 字
+                notes = (target.get("body") or "").strip()
+                notes = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", notes)  # 去掉 ![...](...) 图片
+                notes = re.sub(r"\n{3,}", "\n\n", notes)
+                if len(notes) > 1500:
+                    notes = notes[:1500].rsplit("\n", 1)[0] + "\n…"
+                if not notes:
+                    notes = f"{meta['short']} (Build {meta['build']}) — 自动同步自上游 Release。"
+
                 new_ver = {
                     "version": meta["short"],
                     "buildVersion": meta["build"],
-                    "date": date.today().isoformat(),
-                    "localizedDescription": f"{meta['short']} (Build {meta['build']}) — 自动同步自上游 Release。",
+                    "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "localizedDescription": notes,
                     "downloadURL": dl,
                     "size": asset.get("size", 0),
                     "minOSVersion": meta["minOS"],
