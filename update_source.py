@@ -63,6 +63,8 @@ def read_ipa_meta(url, tmpdir):
 
 def main():
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    # 心跳：每次运行都记录检查时间，便于确认 workflow 是否真的在自动跑
+    data.setdefault("_meta", {})["lastCheck"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     apps = {a["bundleIdentifier"]: a for a in data.get("apps", [])}
     changed = False
 
@@ -125,11 +127,9 @@ def main():
             except Exception as e:
                 print(f"error {bid}: {e}")
 
-    if changed:
-        SOURCE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print("source.json written.")
-    else:
-        print("no changes.")
+    # 每次都写回：即使 App 无更新，也要刷新 lastCheck 心跳（workflow 会据此提交）
+    SOURCE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("source.json written." + (" (app updated)" if changed else " (heartbeat only)"))
 
 
 if __name__ == "__main__":
