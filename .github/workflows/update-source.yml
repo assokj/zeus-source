@@ -31,3 +31,7 @@ jobs:
             git commit -m "chore: auto update source"
           fi
           git push
+      - name: Sync to gist
+        env:
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+        run: python3 sync_gist.py
