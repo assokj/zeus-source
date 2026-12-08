@@ -84,10 +84,36 @@
           "minOSVersion": "17.0"
         }
       ]
+    },
+    {
+      "bundleIdentifier": "com.huami.wclab",
+      "name": "微信实验室",
+      "developerName": "huami1314",
+      "subtitle": "WCLab · 开关微信灰度实验",
+      "localizedDescription": "微信实验室（WCLab）iOS 版，自动跟踪上游更新。",
+      "iconURL": "https://github.com/huami1314.png",
+      "tintColor": "#07C160",
+      "category": "utilities",
+      "screenshots": [],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.4",
+          "buildVersion": "12072001",
+          "date": "2026-12-08T14:27:44Z",
+          "localizedDescription": "微信实验室：在 iPhone 上直接开关微信的灰度实验（液态玻璃、朋友圈改版、聊天彩蛋等）。不注入、不重签微信、不需越狱。侧载请用 .ipa（.tipa 为 TrollStore 专用）。\n\n签名时需保留 App Group 权限；建议先在「关于 → App Group → 沙盒自检」确认可访问微信容器。\n\n## v1.0.4 更新\n- 新增：聊天彩蛋，修改已有彩蛋和新建彩蛋的关键词、有效期、掉落图片（支持动图）、数量和动画样式，可一键还原官方配置\n- 优化：换启动图时可以从相册或「文件」选图\n- 修复：iOS 26 上导出格式等选择框指向页面顶部，没有指向点的按钮",
+          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/WCLab/releases/download/v1.0.4/WCLab_1.0.4.ipa",
+          "size": 993354,
+          "minOSVersion": "16.0"
+        }
+      ]
     }
   ],
   "_meta": {
-    "lastCheck": "2026-12-08T14:01:26Z",
+    "lastCheck": "2026-12-08T14:27:44Z",
     "note": "lastCheck 为自动任务最后检查时间；apps 内容有新版时才会更新版本"
   }
 }
