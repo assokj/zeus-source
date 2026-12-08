@@ -35,8 +35,10 @@ def gh_api(url):
 
 
 def pick_ipa(release):
+    """挑 iOS 可用 ipa：排除 .tipa（TrollStore 专用）和 tvOS 包。"""
+    if release.get("draft"):
+        return None
     assets = release.get("assets", [])
-    # 只取普通 .ipa：排除 .tipa（TrollStore 专用）和 tvOS 包
     ipas = [a for a in assets
             if a["name"].lower().endswith(".ipa")
             and not a["name"].lower().endswith(".tipa")
@@ -44,7 +46,6 @@ def pick_ipa(release):
     for a in ipas:
         if "ios" in a["name"].lower():
             return a
-    # 兼容不带 "ios" 字样的命名（如 WCLab_1.0.4.ipa）
     return ipas[0] if ipas else None
 
 
@@ -67,8 +68,6 @@ def read_ipa_meta(url, tmpdir):
 
 def main():
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
-    # 心跳：每次运行都记录检查时间，便于确认 workflow 是否真的在自动跑
-    data.setdefault("_meta", {})["lastCheck"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     apps = {a["bundleIdentifier"]: a for a in data.get("apps", [])}
     changed = False
 
@@ -102,9 +101,17 @@ def main():
                 # 下载链接变了就算更新（覆盖"版本号不变但构建号变"的滚动更新）
                 # 读 IPA 元数据时走原始直链（脚本在境外，直连更快更稳）
                 meta = read_ipa_meta(raw_dl, tmpdir)
+                # 元数据读取失败时不再整条跳过：从 tag 兜底版本号，保证链接一定能更新
+                tag = target.get("tag_name", "") or ""
                 if not meta:
-                    print(f"skip {bid}: cannot read ipa")
-                    continue
+                    m = re.search(r"v?(\d+(?:\.\d+)+)", tag)
+                    if m:
+                        ver = m.group(1)
+                        meta = {"short": ver, "build": "".join(x.zfill(3) for x in ver.split(".")), "minOS": ""}
+                        print(f"  {bid}: IPA 元数据读取失败，改用 tag 兜底 {ver}")
+                    else:
+                        print(f"skip {bid}: cannot read ipa and no version in tag")
+                        continue
 
                 # 同步上游更新日志（release 说明），去掉图片语法，截断到 1500 字
                 notes = (target.get("body") or "").strip()
@@ -122,7 +129,7 @@ def main():
                     "localizedDescription": notes,
                     "downloadURL": dl,
                     "size": asset.get("size", 0),
-                    "minOSVersion": meta["minOS"],
+                    "minOSVersion": meta["minOS"] or (versions[0].get("minOSVersion", "15.0") if versions else "15.0"),
                 }
                 # 滚动更新源：上游会删除旧 IPA，旧链接会失效，只保留最新版本
                 app["versions"] = [new_ver]
@@ -131,9 +138,11 @@ def main():
             except Exception as e:
                 print(f"error {bid}: {e}")
 
-    # 每次都写回：即使 App 无更新，也要刷新 lastCheck 心跳（workflow 会据此提交）
-    SOURCE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("source.json written." + (" (app updated)" if changed else " (heartbeat only)"))
+    if changed:
+        SOURCE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("source.json written.")
+    else:
+        print("no changes.")
 
 
 if __name__ == "__main__":
