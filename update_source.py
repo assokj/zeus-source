@@ -19,6 +19,7 @@ SOURCE = ROOT / "source.json"
 APPS = {
     "com.never88gone.redlook": "never88gone/THLRedGuo",
     "com.wang.ssts": "whykang/ssts--Android",
+    "ren.onekb.openuu": "onekb/OpenUU",
 }
 UA = {"User-Agent": "Mozilla/5.0 (sideload-source-updater)"}
 
