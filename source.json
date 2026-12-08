@@ -25,7 +25,7 @@
         {
           "version": "1.0.0",
           "buildVersion": "263422233",
-          "date": "2026-12-08T16:01:10Z",
+          "date": "2026-12-08T16:06:17Z",
           "localizedDescription": "## 糖葫芦Haw (THLRedLook) v1.0.0 正式发布\n\n> 🕒 **最近滚动更新**：2026-12-08 22:46 (北京时间) · **最新构建号**：`Build 263422233` · **Git 提交**：`840e6de90553772d96d26bfd1bf49315c417d07e`\n> 💡 *本项目采用持续集成，每次提交均自动构建各端安装包并更新发布。若页面缓存显示较早时间，请以本说明和安装包构建号为准。*\n\n全平台独立运行的短剧与流媒体聚合播放器，内置官方标准规范的数据源，支持端侧独立解析与在线播放。无需注册登录，开箱即用。\n\n### 📦 最新跨平台安装包直接下载（Build 263422233）\n\n#### 📱 Android (手机 / 平板 / 电视盒子)\n- [THLRedLook-1.0.0+263422233-arm64-v8a.apk](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263422233-arm64-v8a.apk)（绝大多数现代 64 位手机与平板设备（**推荐**））\n- [THLRedLook-1.0.0+263422233-armeabi-v7a.apk](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263422233-armeabi-v7a.apk)（较老的 32 位手机或部分电视盒子）\n- [THLRedLook-1.0.0+263422233-x86_64.apk](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263422233-x86_64.apk)（PC 端 Android 模拟器）\n\n#### 🖥️ Windows (桌面端)\n- [THLRedLook-1.0.0+263422234-windows-x64.zip](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263422234-windows-x64.zip)（Windows 10 / 11 64 位绿色免安装压缩包，已内置完整 VC++ 运行库，解压后双击 `THLRedLook\\THLRedLook.exe` 即可直接运行）\n\n#### 💻 macOS (Mac 电脑)\n- [THLRedLook-1.0.0+263422233-macos.dmg](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263422233-macos.dmg)（macOS 原生磁盘映像安装包，双击打开后拖拽至 Applications 即可安装）\n\n#### 🍏 iOS (iPhone / iPad)\n…",
           "downloadURL": "https://gh-proxy.com/https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263422233-ios.ipa",
           "size": 47534877,
@@ -75,12 +75,12 @@
       },
       "versions": [
         {
-          "version": "0.9.1",
-          "buildVersion": "901",
-          "date": "2026-12-08T05:40:44Z",
-          "localizedDescription": "### 简体中文\n\n#### ⚡ 多镜像下载加速（Cloudflare R2 + Cloudflare CDN + GitHub）与可视化测速动效\n- **Cloudflare 双通道加速后端（`deploy/cloudflare-worker/src/index.js`、`scripts/sync-release-r2.sh`）**：\n  - 新增 **Cloudflare R2** 专属发布桶分发（`GET/HEAD /v1/r2/<tag>/<filename>`）与 **Cloudflare CDN 反代边缘缓存**（`GET/HEAD /v1/download/<tag>/<filename>`），均原生支持 `Range` 断点续传、CORS 与长效不可变缓存。\n  - `/v1/latest-release` 接口现在为每个安装包返回 `download_urls` 三路源（`Cloudflare R2`、`Cloudflare CDN`、`GitHub`），并将 `browser_download_url` 默认指向 R2（未同步时自动降级为 CF CDN），旧版客户端无需升级即可直接享受加速。\n  - Worker 采用仅接管 `/v1/latest-release*`、`/v1/download/*`、`/v1/r2/*` 的路径路由，完全不影响香港服务器上的官网、`/health` 与寻址服务。\n- **客户端三路并发测速、自动故障回退与测速动效（macOS、Windows、Android、iOS & Rust 核心）**：\n  - 四端更新器（`AppUpdater.swift`、`AppUpdater.cs`、`AppUpdater.kt`、`MobileAppUpdater.swift`）与 `openuu-core` 更新下载时并发探测 **Cloudflare R2 / Cloudflare CDN / GitHub**，谁最先完成探针即选中谁开始下载；若下载中途出错或 SHA-256 校验不通过，自动依次回退到其余镜像。\n  - 四端更新弹窗新增实时测速面板与原生动效（测速脉冲 → 绿色「最快」徽章与延迟/速率展示 → 备用源切换提示），覆盖全部 10 种语言（iOS 支持后台异步测速与手动重测）。\n- **官网下载区三路测速与线路切换条（`deploy/cloudflare-worker/public/`）**：\n  - 下载卡片上方新增可视化测速条，支持脉冲扫动、延迟数字滚动计数、信号格指示、自动选中最快线路、点击/方向键手动切换节点与重新测速，覆盖全部 10 种语言并遵循 `prefers-reduced-motion`。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.9.1/OpenUU-v0.9.1-iOS-unsigned.ipa",
-          "size": 12789350,
+          "version": "0.9.5",
+          "buildVersion": "905",
+          "date": "2026-12-08T16:06:17Z",
+          "localizedDescription": "## [v0.9.5] - 2026-12-08\n\n### English\n\n#### 🪟 Fix Windows Remote Window Deformation on Drag/Resize End & Cross-Monitor DPI Switch (#3)\n- **Win32 `WM_ENTERSIZEMOVE` / `WM_EXITSIZEMOVE` / `WM_DPICHANGED` Lifecycle Guard (`ProxyWindow.xaml.cs`)**:\n  - Hooked `WndProc` on `ProxyWindow` to track interactive move/resize modal loops (`_isInSizeMoveLoop`) and defer `ScheduleAspectSettleFallback` until `WM_EXITSIZEMOVE`, sending the final logical window size first so remote windows no longer snap mid-drag or deform upon releasing the mouse or completing a pure window move.\n  - Ignored transient `SizeChanged` events and cancelled pending aspect-ratio settle tasks during `WM_DPICHANGED` (cross-monitor DPI changes) and maximized/minimized window state transitions.\n- **Per-Monitor DPI-Aware Work Area Bounds (`ProxyWindow.xaml.cs`)**:\n  - Updated `ScheduleAspectSettleFallback` to clamp against the active monitor's DIP work area (`Screen.FromHandle(_hwnd).WorkingArea` scaled by per-window DPI) instead of the primary monitor's `SystemParameters.WorkArea`, preventing multi-monitor size clamping distortion.\n\n#### 🛠️ Fix Windows Network & Logs Custom WAN Config Reset (#11)\n- **Unsaved Form Dirty Guard (`MainWindow.xaml`, `MainWindow.xaml.cs`)**:\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.9.5/OpenUU-v0.9.5-iOS-unsigned.ipa",
+          "size": 12789163,
           "minOSVersion": "17.0"
         }
       ]
@@ -113,7 +113,7 @@
     }
   ],
   "_meta": {
-    "lastCheck": "2026-12-08T16:01:10Z",
+    "lastCheck": "2026-12-08T16:06:17Z",
     "note": "lastCheck 为自动任务最后检查时间；apps 内容有新版时才会更新版本"
   }
 }
