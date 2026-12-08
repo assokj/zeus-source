@@ -20,6 +20,7 @@ APPS = {
     "com.never88gone.redlook": "never88gone/THLRedGuo",
     "com.wang.ssts": "whykang/ssts--Android",
     "ren.onekb.openuu": "onekb/OpenUU",
+    "com.huami.wclab": "huami1314/WCLab",
 }
 UA = {"User-Agent": "Mozilla/5.0 (sideload-source-updater)"}
 
@@ -35,14 +36,16 @@ def gh_api(url):
 
 def pick_ipa(release):
     assets = release.get("assets", [])
-    for a in assets:
-        n = a["name"].lower()
-        if n.endswith(".ipa") and "ios" in n and "tvos" not in n:
+    # 只取普通 .ipa：排除 .tipa（TrollStore 专用）和 tvOS 包
+    ipas = [a for a in assets
+            if a["name"].lower().endswith(".ipa")
+            and not a["name"].lower().endswith(".tipa")
+            and "tvos" not in a["name"].lower()]
+    for a in ipas:
+        if "ios" in a["name"].lower():
             return a
-    for a in assets:
-        if a["name"].lower().endswith(".ipa"):
-            return a
-    return None
+    # 兼容不带 "ios" 字样的命名（如 WCLab_1.0.4.ipa）
+    return ipas[0] if ipas else None
 
 
 def read_ipa_meta(url, tmpdir):
