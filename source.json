@@ -75,12 +75,12 @@
       },
       "versions": [
         {
-          "version": "0.9.5",
-          "buildVersion": "905",
-          "date": "2026-12-08T16:06:17Z",
-          "localizedDescription": "## [v0.9.5] - 2026-12-08\n\n### English\n\n#### 🪟 Fix Windows Remote Window Deformation on Drag/Resize End & Cross-Monitor DPI Switch (#3)\n- **Win32 `WM_ENTERSIZEMOVE` / `WM_EXITSIZEMOVE` / `WM_DPICHANGED` Lifecycle Guard (`ProxyWindow.xaml.cs`)**:\n  - Hooked `WndProc` on `ProxyWindow` to track interactive move/resize modal loops (`_isInSizeMoveLoop`) and defer `ScheduleAspectSettleFallback` until `WM_EXITSIZEMOVE`, sending the final logical window size first so remote windows no longer snap mid-drag or deform upon releasing the mouse or completing a pure window move.\n  - Ignored transient `SizeChanged` events and cancelled pending aspect-ratio settle tasks during `WM_DPICHANGED` (cross-monitor DPI changes) and maximized/minimized window state transitions.\n- **Per-Monitor DPI-Aware Work Area Bounds (`ProxyWindow.xaml.cs`)**:\n  - Updated `ScheduleAspectSettleFallback` to clamp against the active monitor's DIP work area (`Screen.FromHandle(_hwnd).WorkingArea` scaled by per-window DPI) instead of the primary monitor's `SystemParameters.WorkArea`, preventing multi-monitor size clamping distortion.\n\n#### 🛠️ Fix Windows Network & Logs Custom WAN Config Reset (#11)\n- **Unsaved Form Dirty Guard (`MainWindow.xaml`, `MainWindow.xaml.cs`)**:\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.9.5/OpenUU-v0.9.5-iOS-unsigned.ipa",
-          "size": 12789163,
+          "version": "0.9.7",
+          "buildVersion": "907",
+          "date": "2026-12-09T02:39:41Z",
+          "localizedDescription": "### English\n\n#### 🚀 Relay Slow-Start Ramp-Up, Anti-IDR Storm & Bounded QUIC Buffers\n- **macOS Host Relay Slow-Start & IDR Cooldown (`ScreenCaptureEngine.swift`)**:\n  - Added a 3.5-second soft-start bitrate ramp-up (`750 Kbps` @ 0–1.5s → `1.3 Mbps` @ 1.5–3.5s → normal relay target) with tightened `DataRateLimits` burst caps (`1.15×` during slow-start, `1.25×` steady-state on `wan_relay` vs `1.6×` on LAN/Direct) so initial keyframes no longer blow up a freshly woken 5G/TCP relay congestion window (`cwnd`).\n  - Added a coalesced 3-second cooldown for congestion-triggered recovery IDRs and a 3rd congestion step (`0.42×` bitrate, 10s decay on `wan_relay`) to break the `stall → reset → giant IDR → stall` loop under cellular jitter.\n- **Tighter WAN/Relay QUIC Buffers & Stall Timeout (`wan.rs`, `transport.rs`)**:\n  - Bounded `iroh` QUIC `send_window` to `384 KB` (`stream_receive_window` `512 KB`, `receive_window` `1.5 MB`), cutting worst-case relay bufferbloat by 62.5% while preserving >60 Mbps throughput on 50ms direct WAN links.\n  - Tightened `wan_relay` per-frame `write_all` stall timeouts from `2.5s / 4.0s` to `1.0s` (P-frame) / `2.0s` (IDR).\n- **Multi-Platform Beta Build & Version Sync**:\n  - Synced `prereleaseTag = \"exp.3\"` across macOS, Android, iOS, Windows, and Web so in-app updaters accurately recognize the installed Beta version.\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.9.7-exp.3/OpenUU-v0.9.7-exp.3-iOS-unsigned.ipa",
+          "size": 12784390,
           "minOSVersion": "17.0"
         }
       ]
