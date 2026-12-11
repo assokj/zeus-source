@@ -75,12 +75,12 @@
       },
       "versions": [
         {
-          "version": "0.10.7",
-          "buildVersion": "1007",
-          "date": "2026-12-11T00:15:06Z",
-          "localizedDescription": "### English\n\n#### 🖥️ Fix Black Screen When Opening Full Desktop from Android / iOS to Windows\n- **Mobile Viewport Active-Window Preservation (`OpenUUViewModel.kt`, `MobileSessionViewModel.swift`, `MultiWindowCaptureManager.cs/.swift`, `AppState.cs`, `ServiceHostWorker.cs`)**:\n  - Fixed Android and iOS sending `targetWindowId = 0` inside `mobile_viewport(enabled = false)` when opening Full Desktop (`__openuu_full_desktop__`), switching to Original Desktop Layout, opening layout-excluded apps, or restoring host window sizes — which caused the Windows/macOS host's `SetMobileActiveWindow(0)` to pause the Full Desktop `ScreenCaptureEngine` stream immediately.\n  - Hardened Windows and macOS hosts (`OnMobileViewportTargetReceived`) plus Windows async `mobile_viewport` sequence ordering (`MobileSessionOrderSeq`) so `enabled = false, target_window_id = 0` packets from older mobile clients or background window-restore tasks never pause an active `FullDesktopWindowId` stream.\n  - Improved repeated Full Desktop selection when switching back from individual app windows, reset stale portrait telemetry on window switches, and updated the Android log label from `\"Mac 整屏桌面\"` to OS-neutral `\"整屏桌面\"` / `\"Full Desktop\"`.\n- **Windows Static-Desktop Keyframe & Optimus Hybrid-GPU DXGI Capture Fix (`ScreenCaptureEngine.cs`, `openuu_win_media.cpp`)**:\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.10.7-exp.3/OpenUU-v0.10.7-exp.3-iOS-unsigned.ipa",
-          "size": 12818317,
+          "version": "0.11.0",
+          "buildVersion": "1100",
+          "date": "2026-12-11T15:22:21Z",
+          "localizedDescription": "### English\n\n#### 🟣 Native HarmonyOS NEXT Universal Controller (PC / Tablet / Phone)\n- **Universal Native Client (`apps/ohos/`)**:\n  - Shipped a full native HarmonyOS NEXT controller (`arm64`, ArkTS + ArkUI + N-API C++ + Rust `openuu-core` + `OH_VideoDecoder` hardware H.264/HEVC decoding) running across **HarmonyOS PC (`2in1`)**, **Tablet (`tablet`)**, and **Phone (`phone`)** to control macOS, Windows, and Linux hosts.\n- **HarmonyOS PC Multi-Window Workbench (`RemoteWindowAbility.ets`, `RemoteWindowPage.ets`)**:\n  - Independent borderless remote app windows, frosted macOS-style HUD capsule bar, dynamic composited taskbar icons with unread badge dots, automatic secondary/child window synchronization, and direct remote-to-local file drag-out.\n- **HarmonyOS Tablet & Phone Adaptive Workbench (`Index.ets`, `RemoteSurfaceCanvas.ets`)**:\n  - Adaptive touch canvas, two-finger right-click and scroll gestures, direct soft-keyboard IME text passthrough, and a built-in `F1–F12` / navigation soft-key bar.\n- **3-Option Website Install & One-Click AI Self-Sign Prompt (`deploy/cloudflare-worker/public/`)**:\n  - Redesigned the 10-language landing page with Huawei AppGallery Open Beta one-tap enrollment, QR code scan, and unsigned `OpenUU-v0.11.0-HarmonyOS-unsigned-arm64.hap` (standard permissions only, zero restricted ACLs) paired with a copyable AI prompt for automated Huawei Developer debug-certificate self-signing.\n\n#### 💤 Fix macOS Display Sleep Breaking Remote Desktop Connection (#47)\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.11.0/OpenUU-v0.11.0-iOS-unsigned.ipa",
+          "size": 12830166,
           "minOSVersion": "17.0"
         }
       ]
