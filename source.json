@@ -75,12 +75,12 @@
       },
       "versions": [
         {
-          "version": "0.10.5",
-          "buildVersion": "1005",
-          "date": "2026-12-10T06:54:42Z",
-          "localizedDescription": "### English\n\n#### 🐧 Native Linux Client & Host Support (X11 & Wayland, #1, #26)\n- **Full Native GTK4 + Libadwaita + GStreamer Desktop App (`openuu-linux`)**:\n  - Added native Linux Client & Host packages (`.deb` and portable `.tar.gz` for `amd64` and `arm64`), supporting Linux Mint 22.3+ (X11) and Ubuntu 24.04 / 26.04+ (GNOME Wayland).\n  - Supports `XComposite` single-app window & full-desktop streaming on X11, and `xdg-desktop-portal` + PipeWire + companion GNOME Shell Extension for single-window streaming on GNOME Wayland, with built-in auto-update check and multi-mirror release downloads.\n\n#### 🛡️ Physical-LAN Security Boundary & Android LAN Screen-Off (#34, #36)\n- **Host-Verified Direct Physical LAN Enforcement**:\n  - Added strict host-side physical LAN verification in `openuu-core`, validating local routing source IPs and physical NIC subnet masks while excluding WAN relays, public IPv4/IPv6 P2P, Tailscale CGNAT (`100.64.0.0/10`), Fake-IP (`198.18.0.0/15`), and virtual VPN/overlay adapters (`utun`/`tun`/`wg`/`zt`/`wintun`).\n- **macOS \"Mode C: Virtual Display Isolation\" Restricted to Physical LAN (#36)**:\n  - Mode C now activates only during verified direct physical LAN sessions (and no longer keeps an idle virtual monitor attached while disconnected). Non-LAN sessions or mid-session network switches automatically fall back to **Mode A: Main Display** and return shared windows to the main physical screen.\n- **Android Enhanced Multi-Window LAN Screen-Off (#34)**:\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.10.5/OpenUU-v0.10.5-iOS-unsigned.ipa",
-          "size": 12812537,
+          "version": "0.10.7",
+          "buildVersion": "1007",
+          "date": "2026-12-11T00:15:06Z",
+          "localizedDescription": "### English\n\n#### 🖥️ Fix Black Screen When Opening Full Desktop from Android / iOS to Windows\n- **Mobile Viewport Active-Window Preservation (`OpenUUViewModel.kt`, `MobileSessionViewModel.swift`, `MultiWindowCaptureManager.cs/.swift`, `AppState.cs`, `ServiceHostWorker.cs`)**:\n  - Fixed Android and iOS sending `targetWindowId = 0` inside `mobile_viewport(enabled = false)` when opening Full Desktop (`__openuu_full_desktop__`), switching to Original Desktop Layout, opening layout-excluded apps, or restoring host window sizes — which caused the Windows/macOS host's `SetMobileActiveWindow(0)` to pause the Full Desktop `ScreenCaptureEngine` stream immediately.\n  - Hardened Windows and macOS hosts (`OnMobileViewportTargetReceived`) plus Windows async `mobile_viewport` sequence ordering (`MobileSessionOrderSeq`) so `enabled = false, target_window_id = 0` packets from older mobile clients or background window-restore tasks never pause an active `FullDesktopWindowId` stream.\n  - Improved repeated Full Desktop selection when switching back from individual app windows, reset stale portrait telemetry on window switches, and updated the Android log label from `\"Mac 整屏桌面\"` to OS-neutral `\"整屏桌面\"` / `\"Full Desktop\"`.\n- **Windows Static-Desktop Keyframe & Optimus Hybrid-GPU DXGI Capture Fix (`ScreenCaptureEngine.cs`, `openuu_win_media.cpp`)**:\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.10.7-exp.3/OpenUU-v0.10.7-exp.3-iOS-unsigned.ipa",
+          "size": 12818317,
           "minOSVersion": "17.0"
         }
       ]
