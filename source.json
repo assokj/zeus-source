@@ -136,6 +136,32 @@
           "minOSVersion": "18.0"
         }
       ]
+    },
+    {
+      "bundleIdentifier": "com.ireloc.ios",
+      "name": "iReloc",
+      "developerName": "copymuse",
+      "subtitle": "iOS 外设级虚拟定位 · 无需配对 / 电脑 / 回环",
+      "localizedDescription": "iReloc：iOS 外设级虚拟定位，新版改用本机虚拟外设，无需配对文件、电脑或 LocalDevVPN，蜂窝网络可用。需开启定位权限为始终。",
+      "iconURL": "https://github.com/copymuse.png",
+      "tintColor": "#5B8FF9",
+      "category": "utilities",
+      "screenshots": [],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "1.1.0",
+          "buildVersion": "10",
+          "date": "2026-12-13T03:43:12Z",
+          "localizedDescription": "- **Anti-Reselling & Disclaimer**: Added clear anti-reselling notices and legal disclaimers.\r\n- **Fixed Plaintext MFi-v3 Credential Exposure in IPA**: Removed plaintext `MFi/` files from the `.ipa` bundle and switched to encrypted embedded credential protection.\r\n- **Comprehensive AI-Assisted UI & UX Polish**: Refined the UI and interaction experience across all screens with AI assistance for a cleaner interface and smoother, friendlier interactions.\r\n- **Anti-Snapback & Background Keep-Alive Enhancements**: Eliminated void-fix gaps during live updates and soft reconnects, added high-authority distant NMEA output, smooth micro-drift, `CLBackgroundActivitySession` authorization guards, and expanded `gs-loc` anti-snapback rules.\r\n- **Copy & Localization Refinements**: Polished user-facing copy across all 6 languages into clear, plain guidance and added Settings navigation hints to the PiP refresh overlay.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa",
+          "size": 6845016,
+          "minOSVersion": "16.0"
+        }
+      ]
     }
   ],
   "_meta": {
