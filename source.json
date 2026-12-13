@@ -188,6 +188,32 @@
           "minOSVersion": "17.0"
         }
       ]
+    },
+    {
+      "bundleIdentifier": "com.huami.battlab",
+      "name": "BattLab",
+      "developerName": "huami1314",
+      "subtitle": "电池底层遥测体检 · 只读分析系统日志",
+      "localizedDescription": "BattLab：读取 iOS 每天生成的本地分析日志，在手机上直接看电池底层遥测——真实容量保持、循环次数、电芯内阻、满充/设计容量、验机字段、历史趋势。纯只读，不改任何系统文件。IPA 转存自上游 Actions 构建，检测到新版会自动同步。",
+      "iconURL": "https://github.com/huami1314.png",
+      "tintColor": "#34C759",
+      "category": "utilities",
+      "screenshots": [],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "1",
+          "date": "2026-12-13T17:15:08Z",
+          "localizedDescription": "1.0 (Build 1) — 自动转存自上游 Actions 构建。",
+          "downloadURL": "https://gh-proxy.com/https://raw.githubusercontent.com/assokj/zeus-source/main/ipa/BattLab_unsigned.ipa",
+          "size": 234789,
+          "minOSVersion": "16.0"
+        }
+      ]
     }
   ],
   "_meta": {
