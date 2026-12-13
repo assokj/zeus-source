@@ -162,6 +162,32 @@
           "minOSVersion": "16.0"
         }
       ]
+    },
+    {
+      "bundleIdentifier": "org.zhaohe.MiniWatts",
+      "name": "MiniWatts",
+      "developerName": "zhaohe",
+      "subtitle": "电池 / 充电 / 温度传感器监测 · 纯本地无网络",
+      "localizedDescription": "MiniWatts：基于 iOS 私有电源管理 API，显示充电器输入功率、电芯实际功率、热损耗、全部温度传感器读数与 USB-PD 握手信息。无任何网络代码，数据不出手机。需自行签名侧载，iOS 17+。",
+      "iconURL": "https://github.com/ResistanceTo.png",
+      "tintColor": "#FF9800",
+      "category": "utilities",
+      "screenshots": [],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "1.7.1",
+          "buildVersion": "23",
+          "date": "2026-12-13T17:06:57Z",
+          "localizedDescription": "Unsigned build — sign it with your own Apple ID before installing.\nhttps://github.com/ResistanceTo/MiniWatts#install\n\n## 修复\n\n- **电池能量可以直接输入。** 设置 → 电池能量 改成了数字输入框，保留两位小数（比如 36.59 Wh），输入后点键盘上方的\"完成\"即生效；旁边的 +/− 仍可微调。可输入范围放宽到 1–100 Wh，iPad 的电池也能填进去。以前只能按 0.1 Wh 一下地点，从 15 Wh 点到 36.6 Wh 要点 216 次。(#34)\n\n---\n\n## Fixes\n\n- **The battery energy can be typed.** Settings → Battery energy is a number field now, to two decimals (for example 36.59 Wh), applied when you tap Done above the keyboard; the +/− buttons are still there for small adjustments. The range is 1–100 Wh, so an iPad's battery fits too. It used to move 0.1 Wh a tap — 216 taps from 15 Wh to 36.6 Wh. (#34)\n\n**Full Changelog**: https://github.com/ResistanceTo/MiniWatts/compare/v1.7.0...v1.7.1",
+          "downloadURL": "https://gh-proxy.com/https://github.com/ResistanceTo/MiniWatts/releases/download/v1.7.1/MiniWatts-unsigned.ipa",
+          "size": 3381818,
+          "minOSVersion": "17.0"
+        }
+      ]
     }
   ],
   "_meta": {
