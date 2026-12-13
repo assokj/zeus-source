@@ -21,6 +21,7 @@ APPS = {
     "com.wang.ssts": "whykang/ssts--Android",
     "ren.onekb.openuu": "onekb/OpenUU",
     "com.huami.wclab": "huami1314/WCLab",
+    "dev.catloc.ios": "iiranlin/CatLoc",
 }
 UA = {"User-Agent": "Mozilla/5.0 (sideload-source-updater)"}
 
