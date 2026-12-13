@@ -22,6 +22,7 @@ APPS = {
     "ren.onekb.openuu": "onekb/OpenUU",
     "com.huami.wclab": "huami1314/WCLab",
     "dev.catloc.ios": "iiranlin/CatLoc",
+    "com.ireloc.ios": "copymuse/iReloc",
 }
 UA = {"User-Agent": "Mozilla/5.0 (sideload-source-updater)"}
 
