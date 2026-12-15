@@ -75,12 +75,12 @@
       },
       "versions": [
         {
-          "version": "0.12.0",
-          "buildVersion": "1200",
-          "date": "2026-12-14T22:44:39Z",
-          "localizedDescription": "### English\n\nOpenUU v0.12.0-exp.2 is an opt-in Beta. The stable channel remains on v0.11.0.\n\n- Select **Locked Original** in a native client to keep the Original resolution when bandwidth falls or a session switches between relay and P2P. The host adjusts frame rate and bitrate. The long edge is capped at 2560 pixels, subject to the source and device limits. Both peers need this update. Choose Original or Auto to return to adaptive resolution.\n- Original quality can probe for more bandwidth using actual video. Locked Original can resume probing even at one frame per second when delivery feedback is steady. macOS also reduces redundant keyframes and fixes a crash during audio teardown.\n- If STUN nodes report conflicting public IPs, the native core uses the remaining probe time to look for two matching IP and port observations.\n- **Known limits.** On a congested mobile relay we observed 2560×1440 at about 1 fps. Compression artifacts, failed direct connections and reconnect timeouts are still possible. The standalone web client keeps its existing quality presets.\n- End active sessions before installing. Android keeps build 1200. macOS packages are development-signed and unnotarized. Windows Beta packages may be unsigned. iOS and HarmonyOS require signing. Verify downloads with SHA256SUMS.txt.\n\n### 简体中文\n\nOpenUU v0.12.0-exp.2 为自愿安装的 Beta 测试版。正式通道仍为 v0.11.0。\n\n- 原生客户端新增**锁原画**。带宽下降或中继与 P2P 互相切换时，被控端维持原画档分辨率，调整帧率和码率。长边最高 2560 像素，实际尺寸受源画面和设备限制。两端均需更新。选择「原画」或「自动」可恢复自适应分辨率。\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.12.0-exp.2/OpenUU-v0.12.0-exp.2-iOS-unsigned.ipa",
-          "size": 12940977,
+          "version": "0.12.1",
+          "buildVersion": "1201",
+          "date": "2026-12-15T16:50:31Z",
+          "localizedDescription": "### English\n\n#### 1. Optional Tailscale on Windows, Android and iOS\n\n- **Windows x64** adds optional Tailscale networking under **Settings → Tailscale**, supporting either a signed-in local system Tailscale client or the standalone plugin (`OpenUU-v0.12.1-Tailscale-win-x64.exe`). Connect with the usual **9-digit OpenUU code and access password** (or tailnet IPv4 / MagicDNS name), restrict new outbound sessions with **Tailscale only**, and view per-session **Tailscale Direct** / **Tailscale Relay** route labels in the device list, workspace and Link Check. When the Windows background service manages unattended hosting, use the system Tailscale client for incoming connections.\n- **Android and iOS** controllers add **Settings → Tailscale → Use system Tailscale**. Connect the official Tailscale app on your phone or tablet to the host's tailnet with MagicDNS enabled, then connect using the 9-digit OpenUU code and password (in automatic mode alongside LAN/Iroh, or **Tailscale only for new connections**).\n\n#### 2. macOS menu bar mode and stability fixes\n\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.12.1/OpenUU-v0.12.1-iOS-unsigned.ipa",
+          "size": 13063296,
           "minOSVersion": "17.0"
         }
       ]
