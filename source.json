@@ -75,12 +75,12 @@
       },
       "versions": [
         {
-          "version": "0.12.1",
-          "buildVersion": "1201",
-          "date": "2026-12-15T16:50:31Z",
-          "localizedDescription": "### English\n\n#### 1. Optional Tailscale on Windows, Android and iOS\n\n- **Windows x64** adds optional Tailscale networking under **Settings → Tailscale**, supporting either a signed-in local system Tailscale client or the standalone plugin (`OpenUU-v0.12.1-Tailscale-win-x64.exe`). Connect with the usual **9-digit OpenUU code and access password** (or tailnet IPv4 / MagicDNS name), restrict new outbound sessions with **Tailscale only**, and view per-session **Tailscale Direct** / **Tailscale Relay** route labels in the device list, workspace and Link Check. When the Windows background service manages unattended hosting, use the system Tailscale client for incoming connections.\n- **Android and iOS** controllers add **Settings → Tailscale → Use system Tailscale**. Connect the official Tailscale app on your phone or tablet to the host's tailnet with MagicDNS enabled, then connect using the 9-digit OpenUU code and password (in automatic mode alongside LAN/Iroh, or **Tailscale only for new connections**).\n\n#### 2. macOS menu bar mode and stability fixes\n\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.12.1/OpenUU-v0.12.1-iOS-unsigned.ipa",
-          "size": 13063296,
+          "version": "0.12.3",
+          "buildVersion": "1203",
+          "date": "2026-12-16T08:04:49Z",
+          "localizedDescription": "### English\n\nOpenUU v0.12.3-exp.2 is an opt-in Beta. The stable channel remains on v0.12.1.\n\n- **Windows → macOS clipboard catch-up, modifier alignment, and titlebar double-click ([#57](https://github.com/onekb/OpenUU/issues/57)).**\n  - Text or images copied before opening a remote session are now pushed on demand solely to the active session when pressing Paste (preserving password-manager concealed markers, local invite-code exclusions, pre-existing `FileDrop` exclusions, and in-flight remote copy protection), paired with a deterministic Host-side clipboard commit barrier on macOS and Windows so `⌘V` / `Ctrl+V` waits for clipboard commits without artificial client-side keystroke delays.\n  - Aligned `Ctrl ↔ Command` wire `CGKeyCode` values with modifier bitmasks and fixed modifier `KeyUp` / window-deactivation release ordering so tapping `Ctrl` or switching windows no longer asserts `⌃⌘` together or leaves modifiers stuck.\n  - Preserved per-button `MouseDown` click counts across paired `MouseUp` events in WPF `ProxyWindow` (restoring macOS titlebar double-click zoom/fill) and accumulated sub-notch smooth wheel deltas.\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.12.3-exp.2/OpenUU-v0.12.3-exp.2-iOS-unsigned.ipa",
+          "size": 13085699,
           "minOSVersion": "17.0"
         }
       ]
