@@ -77,10 +77,10 @@
         {
           "version": "0.12.3",
           "buildVersion": "1203",
-          "date": "2026-12-16T08:04:49Z",
-          "localizedDescription": "### English\n\nOpenUU v0.12.3-exp.2 is an opt-in Beta. The stable channel remains on v0.12.1.\n\n- **Windows → macOS clipboard catch-up, modifier alignment, and titlebar double-click ([#57](https://github.com/onekb/OpenUU/issues/57)).**\n  - Text or images copied before opening a remote session are now pushed on demand solely to the active session when pressing Paste (preserving password-manager concealed markers, local invite-code exclusions, pre-existing `FileDrop` exclusions, and in-flight remote copy protection), paired with a deterministic Host-side clipboard commit barrier on macOS and Windows so `⌘V` / `Ctrl+V` waits for clipboard commits without artificial client-side keystroke delays.\n  - Aligned `Ctrl ↔ Command` wire `CGKeyCode` values with modifier bitmasks and fixed modifier `KeyUp` / window-deactivation release ordering so tapping `Ctrl` or switching windows no longer asserts `⌃⌘` together or leaves modifiers stuck.\n  - Preserved per-button `MouseDown` click counts across paired `MouseUp` events in WPF `ProxyWindow` (restoring macOS titlebar double-click zoom/fill) and accumulated sub-notch smooth wheel deltas.\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.12.3-exp.2/OpenUU-v0.12.3-exp.2-iOS-unsigned.ipa",
-          "size": 13085699,
+          "date": "2026-12-16T18:57:47Z",
+          "localizedDescription": "### English\n\n**Upgrading from v0.12.1?** Update the **host** for multi-pass post-motion text refinement, ultra-long GOP (no periodic keyframe pulses), deterministic clipboard paste barriers, and Linux KDE Wayland startup fixes. Update the **controller** for Windows D3D11VA hardware decode, pre-connection clipboard catch-up on Paste, mobile pinch-zoom cursor alignment, and HarmonyOS NEXT system Tailscale. Update **both ends** for QUIC BBR congestion control and cross-subnet private IP direct probing. WebGL2 upscaling and sharpening are live [online](https://openuu.1kb.ren/web/) and in `OpenUU-v0.12.3-Web-Client.zip`.\n\n#### 1. Multi-pass post-motion text refinement, ultra-long GOP & QUIC BBR\n\n- **6-pass post-motion residual text refinement (macOS, Windows, and Linux Hosts).** After fast scrolling, window dragging, or app switching stops (`160–250 ms`), Hosts re-encode the final static frame across up to **6 progressive P-frame residual passes** at the active frame cadence. Refinement terminates early as soon as an encoded pass drops below `512 B` and then drops to **`0 fps` complete silence** (also removing the Windows Host's previous unconditional `250 ms` idle re-encode loop on static desktops), restoring crisp UI text after motion without wasting idle bandwidth or CPU.\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.12.3/OpenUU-v0.12.3-iOS-unsigned.ipa",
+          "size": 13090463,
           "minOSVersion": "17.0"
         }
       ]
@@ -101,12 +101,12 @@
       },
       "versions": [
         {
-          "version": "2.0.3",
-          "buildVersion": "12121654",
-          "date": "2026-12-13T00:13:29Z",
-          "localizedDescription": "- 修复：微信容器检测顺序回到 2.0——先 LaunchServices / SpringBoardServices / LS 数据库，三条都找不到才去申请容器树逃逸兜底；27.0.1 上 0.23 秒完成，不再卡「检测中」\n- 修复：逃逸探测加了硬预算（2.5 秒）与失败后退避，任何情况下都不会把环境检测挂住",
-          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/WCLab/releases/download/v2.0.3/WCLab_2.0.3.ipa",
-          "size": 1138249,
+          "version": "2.0.5",
+          "buildVersion": "12161641",
+          "date": "2026-12-16T18:57:48Z",
+          "localizedDescription": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题",
+          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
+          "size": 1152643,
           "minOSVersion": "16.0"
         }
       ]
