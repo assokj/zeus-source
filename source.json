@@ -51,10 +51,10 @@
         {
           "version": "6.0",
           "buildVersion": "10",
-          "date": "2026-12-08T10:02:21Z",
-          "localizedDescription": "# 随身听书 6.0（Android / iOS）\r\n\r\n## 下载与电子书插件\r\n\r\n- **Android 6.0**（Android 7.0 及以上）：[ssts-v6.0.apk](https://github.com/whykang/ssts--Android/releases/download/v6.0/ssts-v6.0.apk)\r\n- **iOS 6.0 插件版**（iOS 15 及以上，未签名，需自行签名安装）：[ssts-ios-6.0-unsigned.ipa](https://github.com/whykang/ssts--Android/releases/download/v6.0/ssts-ios-6.0-unsigned.ipa)\r\n- **ebook 电子书插件合集**（9 个书源供参考）：[电子书插件直链](https://gitee.com/whykan/ssxz/raw/master/ebook.zip)\r\n\r\n电子书插件导入地址：\r\n\r\n```text\r\nhttps://gitee.com/whykan/ssxz/raw/master/ebook.zip\r\n```\r\n\r\n在“插件”页选择“从网址导入”，粘贴上述地址即可；也可下载 ZIP 后从文件导入。书源可用性受网站访问限制及规则变化影响。\r\n\r\n## 新增功能\r\n\r\n- 新增**网盘支持显示电子书**，并增加**电子书插件支持**，提供 9 个电子书书源供参考。\r\n- 新增**单曲循环 / 列表循环**切换，每本书独立记忆，默认顺序播放，并支持云同步。\r\n- 新增**详细听书统计页面**，支持按书排行、24 小时时段、星期分布、连续打卡与 12 周热力图，并修复热力图星期标签对齐。\r\n- 新增**首次预缓存延迟**设置，默认播放满 2 分钟后开始；试听选书时不立刻下载，也不误删旧缓存。\r\n- 新增**外部打开 / 导入单本电子书**，支持 TXT / EPUB / PDF / MOBI / AZW3 / AZW。\r\n- 新增**书架书籍信息编辑**功能，支持编辑书名、作者和演播。\r\n\r\n## 修复与优化\r\n\r\n- 修复**本地音频与网盘章节排序错乱**，支持中文数字、全角数字、上 / 中 / 下分集、去后缀与忽略大小写。\r\n- 修复**插件版 iOS 本地文件夹无法选择**的问题。\r\n- 修复**“已下载”列表不同步书架最新封面**的问题。\r\n- 修复**定时按集关闭**播完重开后仍从上一集重播的 Bug。\r\n- 修复**Android 13 无封面时通知栏播放器背景发白**的问题。\r\n- 优化**倍速滑块与刻度对齐**，修复**安卓书签 / 已下载页居中错位**的问题。\r\n\r\n本次附件提供 Android APK 和插件版 iOS 未签名 IPA，iOS 安装前需要自行签名。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/whykang/ssts--Android/releases/download/v6.0/ssts-ios-6.0-unsigned.ipa",
-          "size": 8471925,
+          "date": "2026-12-20T04:03:58Z",
+          "localizedDescription": "为了更好的持续维护本软件，本版本开始加入了 pro 用户专属功能。\r\n\r\n### 🎧 播放体验\r\n\r\n- 全新设计播放界面，优化操作布局与视觉效果。\r\n- 新增播放器主题，支持经典、沉浸、黑胶、极简、文稿五种风格，经典模式免费，其他主题为 **Pro 专属**。\r\n- 新增高级音效，提供多种听感选择。**【Pro】**\r\n- 新增智能识别并跳过片头片尾，保留手动设置。**【Pro】**\r\n- 优化跳过静音算法，减少轻声、呼吸声及句尾被误删的问题。\r\n- 新增通知栏按钮布局，支持默认、听书、切集三种模式。\r\n- 优化循环播放按钮及章节切换体验。\r\n\r\n### 📝 智能文稿\r\n\r\n- 新增音频文稿识别功能，支持普通话、粤语、英语、日语及自动识别。\r\n- 支持文稿实时滚动、同步高亮、点击文字跳转播放。\r\n- 支持文稿搜索及全书搜索。\r\n- 支持优先读取已有字幕和内嵌歌词，不消耗识别次数。\r\n- 支持打开文稿时自动识别，可手动关闭。\r\n- 支持 HLS 分段点播音频识别，优先识别当前播放位置附近的内容。\r\n- 识别模型按需下载。\r\n- 普通用户可免费体验 3 次文稿识别。\r\n- 无限次文稿识别。**【Pro】**\r\n\r\n### ☁️ 网盘与阅读\r\n\r\n- 新增迅雷云盘支持。\r\n- 优化网盘登录页面及显示适配。\r\n- 优化网盘在线播放稳定性。\r\n- 增强 EPUB 电子书解析能力，提升本地及网盘电子书兼容性。\r\n\r\n### 🎨 界面优化\r\n\r\n- 优化书架首页、迷你播放器及底部导航栏。\r\n- 优化章节目录、定时关闭、倍速和音量弹窗。\r\n- 精简设置页面，减少冗余说明。\r\n- 优化小屏幕及大字号显示效果。\r\n\r\n### 🛠️ 性能优化与问题修复\r\n\r\n- 优化应用启动速度，减少启动白屏时间。\r\n- 优化页面加载及列表滚动流畅度。\r\n- 修复按集定时关闭可能导致的闪退问题。\r\n- 修复部分音源反复加载、暂停及循环重试问题。\r\n- 修复朗读过程中异常暂停及崩溃问题。\r\n- 优化后台播放稳定性。\r\n- 修复其他已知问题，提升整体使用体验。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/whykang/ssts--Android/releases/download/v6.1/ssts-ios-6.1-unsigned.ipa",
+          "size": 17141317,
           "minOSVersion": "15.0"
         }
       ]
@@ -217,7 +217,7 @@
     }
   ],
   "_meta": {
-    "lastCheck": "2026-12-20T02:21:13Z",
+    "lastCheck": "2026-12-20T04:03:58Z",
     "note": "lastCheck 为自动任务最后检查时间；apps 内容有新版时才会更新版本"
   }
 }
