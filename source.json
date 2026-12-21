@@ -75,12 +75,12 @@
       },
       "versions": [
         {
-          "version": "0.12.3",
-          "buildVersion": "1203",
-          "date": "2026-12-16T18:57:47Z",
-          "localizedDescription": "### English\n\n**Upgrading from v0.12.1?** Update the **host** for multi-pass post-motion text refinement, ultra-long GOP (no periodic keyframe pulses), deterministic clipboard paste barriers, and Linux KDE Wayland startup fixes. Update the **controller** for Windows D3D11VA hardware decode, pre-connection clipboard catch-up on Paste, mobile pinch-zoom cursor alignment, and HarmonyOS NEXT system Tailscale. Update **both ends** for QUIC BBR congestion control and cross-subnet private IP direct probing. WebGL2 upscaling and sharpening are live [online](https://openuu.1kb.ren/web/) and in `OpenUU-v0.12.3-Web-Client.zip`.\n\n#### 1. Multi-pass post-motion text refinement, ultra-long GOP & QUIC BBR\n\n- **6-pass post-motion residual text refinement (macOS, Windows, and Linux Hosts).** After fast scrolling, window dragging, or app switching stops (`160–250 ms`), Hosts re-encode the final static frame across up to **6 progressive P-frame residual passes** at the active frame cadence. Refinement terminates early as soon as an encoded pass drops below `512 B` and then drops to **`0 fps` complete silence** (also removing the Windows Host's previous unconditional `250 ms` idle re-encode loop on static desktops), restoring crisp UI text after motion without wasting idle bandwidth or CPU.\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.12.3/OpenUU-v0.12.3-iOS-unsigned.ipa",
-          "size": 13090463,
+          "version": "0.12.5",
+          "buildVersion": "1205",
+          "date": "2026-12-21T08:58:36Z",
+          "localizedDescription": "### English\n\n- **Opt-in passwordless trust, always-require-PIN policy & one-time password prompt ([#76](https://github.com/onekb/OpenUU/issues/76), [#85](https://github.com/onekb/OpenUU/issues/85)).** Made passwordless device trust opt-in and added an **Always require access password (PIN)** host security policy across `openuu-core`, macOS, Windows, and Linux; added a one-time password prompt when connecting to saved devices that do not store a password.\n- **QUIC congestion control reverted from experimental BBR to Cubic ([#92](https://github.com/onekb/OpenUU/issues/92)).** Reverted `openuu-core` QUIC transport congestion control to Cubic to avoid throughput instability observed on some networks under experimental BBR.\n- **Titlebar double-click maximize/restore & invert remote scroll ([#72](https://github.com/onekb/OpenUU/issues/72)).** Double-clicking the titlebar capsule on macOS and Windows proxy windows now toggles maximize/restore; added an **Invert remote scroll direction** preference on macOS and Windows.\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.12.5-exp.2/OpenUU-v0.12.5-exp.2-iOS-unsigned.ipa",
+          "size": 13091067,
           "minOSVersion": "17.0"
         }
       ]
