@@ -75,12 +75,12 @@
       },
       "versions": [
         {
-          "version": "0.12.5",
-          "buildVersion": "1205",
-          "date": "2026-12-21T08:58:36Z",
-          "localizedDescription": "### English\n\n- **Opt-in passwordless trust, always-require-PIN policy & one-time password prompt ([#76](https://github.com/onekb/OpenUU/issues/76), [#85](https://github.com/onekb/OpenUU/issues/85)).** Made passwordless device trust opt-in and added an **Always require access password (PIN)** host security policy across `openuu-core`, macOS, Windows, and Linux; added a one-time password prompt when connecting to saved devices that do not store a password.\n- **QUIC congestion control reverted from experimental BBR to Cubic ([#92](https://github.com/onekb/OpenUU/issues/92)).** Reverted `openuu-core` QUIC transport congestion control to Cubic to avoid throughput instability observed on some networks under experimental BBR.\n- **Titlebar double-click maximize/restore & invert remote scroll ([#72](https://github.com/onekb/OpenUU/issues/72)).** Double-clicking the titlebar capsule on macOS and Windows proxy windows now toggles maximize/restore; added an **Invert remote scroll direction** preference on macOS and Windows.\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.12.5-exp.2/OpenUU-v0.12.5-exp.2-iOS-unsigned.ipa",
-          "size": 13091067,
+          "version": "0.13.0",
+          "buildVersion": "1300",
+          "date": "2026-12-21T19:01:46Z",
+          "localizedDescription": "### English\n\n**Major macOS UX overhaul for Remote Terminal (`SwiftTerm`) & File Manager (Finder-grade), default-enabled Files & Terminal, headless one-click entry points, and macOS WeChat 4.2 preview window close safety.**\n\n#### 1. Remote Files & Remote Terminal Enabled by Default\n- **Zero-friction default policy.** Both `allow_remote_files` and `allow_remote_terminal` now default to **enabled** on Hosts (with a one-time config migration for `v0.13.0-exp.1` profiles). Users can still disable either toggle anytime in **Security & Permissions**.\n\n#### 2. Real Interactive macOS Terminal (`SwiftTerm`)\n- **True VT100 / xterm-256color PTY rendering.** Replaced the basic text input box with `SwiftTerm`, feeding raw UTF-8/ANSI byte streams directly for full `vim`, `htop`, `tmux`, `less`, Tab completion, arrow-key history, `Ctrl+C`/`Ctrl+D`, and live debounced `TermResize` (`cols × rows`).\n- **Status bar & drag-to-upload.** Added live link mode + RTT + terminal geometry status strip (`● P2P / LAN / Relay · cols×rows · UTF-8`), `⌘+`/`⌘-` font zoom, `⌘K` clear, drag-local-files-to-upload into current `cwd`, and one-click jump to File Manager.\n\n#### 3. Finder-Grade macOS File Manager & One-Click Headless Entry Points\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.13.0-exp.2/OpenUU-v0.13.0-exp.2-iOS-unsigned.ipa",
+          "size": 13207173,
           "minOSVersion": "17.0"
         }
       ]
