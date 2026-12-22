@@ -77,9 +77,9 @@
         {
           "version": "0.13.0",
           "buildVersion": "1300",
-          "date": "2026-12-22T06:02:26Z",
-          "localizedDescription": "### English\n\n**Opt-in LAN Unlimited Quality mode (`quality_mode = 99`), proxy window resize stability for headless/monitor-off Windows hosts, live connection path in the video debug HUD, and Windows UI button wrapping fixes.**\n\n#### 1. Opt-in LAN Unlimited Quality Mode (`quality_mode = 99`, Desktop)\n- **Manual opt-in in Settings (macOS, Windows, Linux).** Added a **Show LAN Unlimited option in Quality menu** toggle (disabled by default) in Settings. Only when manually enabled — and only on **LAN** connections — does the **Unlimited** option appear in the proxy window quality menu. Switching to WAN/Relay automatically falls back to Original (`1`).\n- **Native 1:1 uncapped LAN streaming.** When active on LAN, the Host completely ignores dynamic resolution, `3200px`/`2560px` long-edge caps, and congestion downscaling: captures and encodes native 1:1 physical pixels (auto-switching to HEVC above `4096px`), uncapped display refresh rate (event-driven, up to `240 Hz`), and high bitrate (`24–200 Mbps`).\n\n#### 2. Proxy Window Resize Stability & Headless Windows Host Fixes\n- **Anti-oscillation resize policy (macOS).** Extracted `ProxyWindowResizePolicy` to prevent aspect-ratio bounce/oscillation when dragging or double-clicking proxy windows, especially against Full Desktop streams or headless/monitor-off Windows hosts.\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.13.0-exp.3/OpenUU-v0.13.0-exp.3-iOS-unsigned.ipa",
+          "date": "2026-12-22T08:04:36Z",
+          "localizedDescription": "### English\n\n**Fixed Direct/P2P Unlimited Quality (`quality_mode = 99`) stuttering by exempting mode 99 on direct paths from `video_queue` forced stream-reset loops and tuning the Unlimited bitrate curve (`16–80 Mbps`, `1.35×` peak), while keeping strict native 1:1 resolution and uncapped display refresh rate.**\n\n#### 1. Direct/P2P Unlimited Quality Smoothness Fix (`quality_mode = 99`)\n- **Exempt Direct/P2P mode 99 from transport reset loops (`openuu-core`).** In `video_queue.rs`, direct (`VideoPath::Direct`) connections running `quality_mode = 99` now bypass `RelayRate` / `DirectBacklog` forced stream resets and use a 2× frame queue headroom, eliminating the infinite \"drop P-frame → reset stream → resend giant IDR\" stutter loop over Iroh P2P Direct (Relay paths remain strictly rate-controlled).\n- **Tuned Unlimited bitrate curve (`16–80 Mbps`, `1.35×` burst).** Replaced the overly aggressive `200 Mbps` (`400 Mbps` peak) ceiling with a balanced `pixels × 6.0` curve (`16–80 Mbps`) plus a bitrate-only congestion safety valve (never reducing native 1:1 resolution or display refresh rate) across macOS, Windows, and Linux.\n\n#### 2. Includes All `v0.13.0-exp.4` Updates\n- Opt-in **Unlimited Quality** toggle in Settings (all non-relay Direct/P2P links), synced Beta prerelease tag (`exp.5`), macOS `ProxyWindowResizePolicy` & Windows headless resize clamping, live link route in the Debug HUD, and Windows action button wrapping (#79).\n\n---\n\n### 简体中文\n\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.13.0-exp.5/OpenUU-v0.13.0-exp.5-iOS-unsigned.ipa",
           "size": 13207173,
           "minOSVersion": "17.0"
         }
@@ -217,7 +217,7 @@
     }
   ],
   "_meta": {
-    "lastCheck": "2026-12-22T06:02:26Z",
+    "lastCheck": "2026-12-22T08:04:36Z",
     "note": "lastCheck 为自动任务最后检查时间；apps 内容有新版时才会更新版本"
   }
 }
