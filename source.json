@@ -207,7 +207,7 @@
         {
           "version": "0.1.2",
           "buildVersion": "3",
-          "date": "2026-12-13T17:15:08Z",
+          "date": "2026-12-25T14:03:10Z",
           "localizedDescription": "1.0 (Build 1) — 自动转存自上游 Actions 构建。",
           "downloadURL": "https://gh-proxy.com/https://raw.githubusercontent.com/assokj/zeus-source/main/ipa/BattLab_unsigned.ipa",
           "size": 269082,
@@ -217,7 +217,7 @@
     }
   ],
   "_meta": {
-    "lastCheck": "2026-12-25T12:04:15Z",
+    "lastCheck": "2026-12-25T14:01:53Z",
     "note": "lastCheck 为自动任务最后检查时间；apps 内容有新版时才会更新版本"
   }
 }
