@@ -24,11 +24,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "buildVersion": "263590952",
-          "date": "2026-12-25T02:19:14Z",
-          "localizedDescription": "## 糖葫芦Haw (THLRedLook) v1.0.0 正式发布\n\n> 🕒 **最近滚动更新**：2026-12-25 10:05 (北京时间) · **最新构建号**：`Build 263590957` · **Git 提交**：`28538a63d09ff55499609cf3e71d580345285d16`\n> 💡 *本项目采用持续集成，每次提交均自动构建各端安装包并更新发布。若页面缓存显示较早时间，请以本说明和安装包构建号为准。*\n\n全平台独立运行的短剧与流媒体聚合播放器，内置官方标准规范的数据源，支持端侧独立解析与在线播放。无需注册登录，开箱即用。\n\n### 📦 最新跨平台安装包直接下载（Build 263590957）\n\n#### 📱 Android (手机 / 平板 / 电视盒子)\n- [THLRedLook-1.0.0+263590953-arm64-v8a.apk](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263590953-arm64-v8a.apk)（绝大多数现代 64 位手机与平板设备（**推荐**））\n- [THLRedLook-1.0.0+263590953-armeabi-v7a.apk](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263590953-armeabi-v7a.apk)（较老的 32 位手机或部分电视盒子）\n- [THLRedLook-1.0.0+263590953-x86_64.apk](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263590953-x86_64.apk)（PC 端 Android 模拟器）\n\n#### 🖥️ Windows (桌面端)\n- [THLRedLook-1.0.0+263590953-windows-x64.zip](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263590953-windows-x64.zip)（Windows 10 / 11 64 位绿色免安装压缩包，已内置完整 VC++ 运行库，解压后双击 `THLRedLook\\THLRedLook.exe` 即可直接运行）\n\n#### 💻 macOS (Mac 电脑)\n- [THLRedLook-1.0.0+263590957-macos.dmg](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263590957-macos.dmg)（macOS 原生磁盘映像安装包，双击打开后拖拽至 Applications 即可安装）\n\n#### 🍏 iOS (iPhone / iPad)\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263590952-ios.ipa",
-          "size": 48118927,
+          "buildVersion": "263591339",
+          "date": "2026-12-25T06:02:22Z",
+          "localizedDescription": "## 糖葫芦Haw (THLRedLook) v1.0.0 正式发布\n\n> 🕒 **最近滚动更新**：2026-12-25 13:50 (北京时间) · **最新构建号**：`Build 263591339` · **Git 提交**：`10538ab9d7a99d037422497d81fe64aa10a44529`\n> 💡 *本项目采用持续集成，每次提交均自动构建各端安装包并更新发布。若页面缓存显示较早时间，请以本说明和安装包构建号为准。*\n\n全平台独立运行的短剧与流媒体聚合播放器，内置官方标准规范的数据源，支持端侧独立解析与在线播放。无需注册登录，开箱即用。\n\n### 📦 最新跨平台安装包直接下载（Build 263591339）\n\n#### 📱 Android (手机 / 平板 / 电视盒子)\n- [THLRedLook-1.0.0+263591339-arm64-v8a.apk](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263591339-arm64-v8a.apk)（绝大多数现代 64 位手机与平板设备（**推荐**））\n- [THLRedLook-1.0.0+263591339-armeabi-v7a.apk](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263591339-armeabi-v7a.apk)（较老的 32 位手机或部分电视盒子）\n- [THLRedLook-1.0.0+263591339-x86_64.apk](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263591339-x86_64.apk)（PC 端 Android 模拟器）\n\n#### 🖥️ Windows (桌面端)\n- [THLRedLook-1.0.0+263591340-windows-x64.zip](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263591340-windows-x64.zip)（Windows 10 / 11 64 位绿色免安装压缩包，已内置完整 VC++ 运行库，解压后双击 `THLRedLook\\THLRedLook.exe` 即可直接运行）\n\n#### 💻 macOS (Mac 电脑)\n- [THLRedLook-1.0.0+263591339-macos.dmg](https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263591339-macos.dmg)（macOS 原生磁盘映像安装包，双击打开后拖拽至 Applications 即可安装）\n\n#### 🍏 iOS (iPhone / iPad)\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/never88gone/THLRedGuo/releases/download/v1.0.0/THLRedLook-1.0.0%2B263591339-ios.ipa",
+          "size": 48129728,
           "minOSVersion": "15.1"
         }
       ]
@@ -180,7 +180,7 @@
       "versions": [
         {
           "version": "1.8.0",
-          "buildVersion": "23",
+          "buildVersion": "30",
           "date": "2026-12-25T04:03:37Z",
           "localizedDescription": "Unsigned build — sign it with your own Apple ID before installing.\nhttps://github.com/ResistanceTo/MiniWatts#install\n\n## 新功能\n\n- **电池档案。** 历史 → 电池档案 可以导入 iOS 自己生成的分析日志（`Analytics-…`），查看循环次数、满充容量、最大容量、电芯内阻和每日电量区间，还能看趋势、导出 CSV。只在本机保存日期、时间和电池读数，不保存日志原文。日志需要先打开\"共享 iPhone 分析\"并至少等一天才会有，步骤写在页面里，部分设备可能没有。日志可以从系统分享菜单直接打开，也可以在页面里一次选多份导入。快捷指令里也多了\"导入电池日志\"操作。\n- **识别 AVS 可调电压。** 适配器页能认出 SPR AVS 档位，显示为范围（如 9–20 V × 3.00 A）并标明是推断；正在使用时，还会显示当前实际协商的电压和电流。iOS 没有给出电压的档位（多半是 PPS）现在也会列出来，不再隐藏。感谢 @JieHou3 提供 iPhone 18 Pro 的数据和实现。(#35, #36, #38)\n- **适配 iPhone Duo。** 内屏分成两栏，热力图画的是折叠屏的轮廓，灵动岛里的数值不再被截断。感谢 @rogercheng3 实现并在真机上测试。(#39)\n\n## 改进\n\n- 适配器页新增\"协议\"一行；\"协商档位\"改为显示实际协商的电压和电流，而不是菜单上限。\n- 设置 → 电池能量 可以采用根据最新日志满充容量估算的数值，不会自动修改。\n\n## 注意\n\n- 电池档案目前只用一台 iPhone Air（iOS 27）的真实日志验证过。其他机型如果导入失败，或者数值、日期看起来不对，请反馈。\n- 档案按日志覆盖的那一天记录，通常比文件名里的日期早一天。系统分享菜单每次只会传来一份日志，多份请用页面里的“导入日志”。\n- AVS 的界面在合并时做过调整，调整后只在模拟器里看过。如果你有支持 AVS 的手机和充电器，欢迎确认显示是否正确。\n- iPhone Duo 有两块电池。有用户实测，传感器只覆盖其中一块，所以显示的充电功率会明显低于实际值，这一版还没有处理。\n\n---\n\n## New\n\n…",
           "downloadURL": "https://gh-proxy.com/https://github.com/ResistanceTo/MiniWatts/releases/download/v1.8.0/MiniWatts-unsigned.ipa",
@@ -217,7 +217,7 @@
     }
   ],
   "_meta": {
-    "lastCheck": "2026-12-25T04:03:37Z",
+    "lastCheck": "2026-12-25T06:02:22Z",
     "note": "lastCheck 为自动任务最后检查时间；apps 内容有新版时才会更新版本"
   }
 }
