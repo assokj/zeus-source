@@ -77,10 +77,10 @@
         {
           "version": "0.13.0",
           "buildVersion": "1300",
-          "date": "2026-12-23T02:25:28Z",
-          "localizedDescription": "### English\n\n**Fixed voice input / dictation text delivery to the remote host across desktop and mobile clients (macOS, Windows, iOS, Android, and HarmonyOS), plus Android external pointer cursor mapping.**\n\n#### 1. Cross-Platform Voice Input / Dictation Fix\n- **macOS (`ProxyInteractiveView`).** Commit remaining marked text in `unmarkText()` instead of discarding it (fixing macOS native Dictation and voice IMEs that finalize via `unmarkText()`), implement `attributedSubstring(forProposedRange:actualRange:)` and `.textAlternatives` marked attributes, and expose Accessibility text-input semantics (`AXTextArea` / `AXSelectedText` / `AXValue`) for third-party voice tools.\n- **Windows (`ProxyWindow`).** Embedded a transparent TSF/UIA `TextBox` sink (`ImeTextSink`) inside `InteractiveSurface` so Windows Voice Typing (`Win+H`) and modern TSF voice IMEs detect a real editable text control and deliver committed dictation text without interfering with shortcuts, control keys, or CJK IME composition.\n- **iOS (`DirectRemoteIMETextField`).** Overrode `unmarkText()` and `insertDictationResult(_:)` so dictation finalized via `unmarkText()` is flushed to the remote host, and tracked incremental prefix deltas during active iOS Dictation (`textInputMode?.primaryLanguage == \"dictation\"`) instead of mutating `text` mid-dictation.\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.13.0-exp.6/OpenUU-v0.13.0-exp.6-iOS-unsigned.ipa",
-          "size": 13211261,
+          "date": "2026-12-25T12:04:15Z",
+          "localizedDescription": "### English\n\n**Upgrading from v0.12.5?** Update **both ends** for the new **Remote File Manager** (Finder-grade macOS window & Web UI, bidirectional resumable streaming, headless control-only connect), **Remote Terminal** (native POSIX PTY / Windows ConPTY with 256 KiB credit flow control and `SwiftTerm` VT100/256-color rendering on macOS), opt-in **Direct/P2P Unlimited Quality (`quality_mode = 99`)** (`16–80 Mbps`, 1:1 physical pixels, uncapped refresh rate), **exact full-frame change detection & immediate input-triggered capture wakeup** across Windows, Linux, and macOS Hosts ([#98](https://github.com/onekb/OpenUU/issues/98)), **cross-platform voice input / dictation fixes** (macOS, Windows, iOS, Android), and **Linux Host bidirectional clipboard sync**.\n\n#### 1. Remote File Manager & Bidirectional Resumable File Transfer\n- **Unified Host File Service (`openuu-core`).** Added `FsRequest` / `FsResponse` RPCs (`get_roots`, `list_dir`, `stat`, `mkdir`, `rename`, `delete`, `preview`, `download`, `cancel_transfer`) across macOS, Windows, and Linux Hosts with path canonicalization, root-delete protection, and optional restricted-root sandboxing. Enabled by default (`allow_remote_files = true`) and live-toggleable anytime in **Security & Permissions**.\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.13.0/OpenUU-v0.13.0-iOS-unsigned.ipa",
+          "size": 13211631,
           "minOSVersion": "17.0"
         }
       ]
@@ -217,7 +217,7 @@
     }
   ],
   "_meta": {
-    "lastCheck": "2026-12-25T10:03:27Z",
+    "lastCheck": "2026-12-25T12:04:15Z",
     "note": "lastCheck 为自动任务最后检查时间；apps 内容有新版时才会更新版本"
   }
 }
