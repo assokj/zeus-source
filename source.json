@@ -75,12 +75,12 @@
       },
       "versions": [
         {
-          "version": "0.13.0",
-          "buildVersion": "1300",
-          "date": "2026-12-25T12:04:15Z",
-          "localizedDescription": "### English\n\n**Upgrading from v0.12.5?** Update **both ends** for the new **Remote File Manager** (Finder-grade macOS window & Web UI, bidirectional resumable streaming, headless control-only connect), **Remote Terminal** (native POSIX PTY / Windows ConPTY with 256 KiB credit flow control and `SwiftTerm` VT100/256-color rendering on macOS), opt-in **Direct/P2P Unlimited Quality (`quality_mode = 99`)** (`16–80 Mbps`, 1:1 physical pixels, uncapped refresh rate), **exact full-frame change detection & immediate input-triggered capture wakeup** across Windows, Linux, and macOS Hosts ([#98](https://github.com/onekb/OpenUU/issues/98)), **cross-platform voice input / dictation fixes** (macOS, Windows, iOS, Android), and **Linux Host bidirectional clipboard sync**.\n\n#### 1. Remote File Manager & Bidirectional Resumable File Transfer\n- **Unified Host File Service (`openuu-core`).** Added `FsRequest` / `FsResponse` RPCs (`get_roots`, `list_dir`, `stat`, `mkdir`, `rename`, `delete`, `preview`, `download`, `cancel_transfer`) across macOS, Windows, and Linux Hosts with path canonicalization, root-delete protection, and optional restricted-root sandboxing. Enabled by default (`allow_remote_files = true`) and live-toggleable anytime in **Security & Permissions**.\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.13.0/OpenUU-v0.13.0-iOS-unsigned.ipa",
-          "size": 13211631,
+          "version": "0.13.1",
+          "buildVersion": "1301",
+          "date": "2026-12-28T06:02:09Z",
+          "localizedDescription": "### English\n\n**Added mobile floating input box & decoupled virtual shortcut drawer ([#106](https://github.com/onekb/OpenUU/issues/106)), automatic keyboard popup when tapping remote text fields (`I`-beam cursor), and 5-minute background/screen-off keep-alive with in-place auto-reconnect across all platforms.**\n\n#### 1. Mobile Floating Input Box & Decoupled Virtual Shortcut Drawer ([#106](https://github.com/onekb/OpenUU/issues/106), Android & iOS)\n- **Decoupled IME Focus & Full-Size Video Canvas.** Uncoupled `DirectRemoteImeHost` / `DirectRemoteIMEHost` from the virtual shortcut key panel so collapsing or closing the shortcut drawer never drops system soft-keyboard focus. Opening the keyboard no longer vertically squashes the remote video canvas; instead, a smart canvas lift smoothly shifts the viewport upward only when the tapped focus point would be occluded by the keyboard while preserving exact touch hit-testing coordinates.\n- **Floating Input Capsule (`Box` ⇄ `Direct` One-Tap Switch).** Tapping **Keyboard** (or 3-finger tap) now opens the system keyboard with a sleek translucent **Floating Input Capsule** hovering directly above it (without auto-expanding the multi-row `F1–F12` panel):\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.13.1-exp.1/OpenUU-v0.13.1-exp.1-iOS-unsigned.ipa",
+          "size": 13307811,
           "minOSVersion": "17.0"
         }
       ]
@@ -217,7 +217,7 @@
     }
   ],
   "_meta": {
-    "lastCheck": "2026-12-28T04:03:40Z",
+    "lastCheck": "2026-12-28T06:02:09Z",
     "note": "lastCheck 为自动任务最后检查时间；apps 内容有新版时才会更新版本"
   }
 }
