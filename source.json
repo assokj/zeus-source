@@ -77,10 +77,10 @@
         {
           "version": "0.13.1",
           "buildVersion": "1301",
-          "date": "2026-12-28T06:02:09Z",
-          "localizedDescription": "### English\n\n**Added mobile floating input box & decoupled virtual shortcut drawer ([#106](https://github.com/onekb/OpenUU/issues/106)), automatic keyboard popup when tapping remote text fields (`I`-beam cursor), and 5-minute background/screen-off keep-alive with in-place auto-reconnect across all platforms.**\n\n#### 1. Mobile Floating Input Box & Decoupled Virtual Shortcut Drawer ([#106](https://github.com/onekb/OpenUU/issues/106), Android & iOS)\n- **Decoupled IME Focus & Full-Size Video Canvas.** Uncoupled `DirectRemoteImeHost` / `DirectRemoteIMEHost` from the virtual shortcut key panel so collapsing or closing the shortcut drawer never drops system soft-keyboard focus. Opening the keyboard no longer vertically squashes the remote video canvas; instead, a smart canvas lift smoothly shifts the viewport upward only when the tapped focus point would be occluded by the keyboard while preserving exact touch hit-testing coordinates.\n- **Floating Input Capsule (`Box` ⇄ `Direct` One-Tap Switch).** Tapping **Keyboard** (or 3-finger tap) now opens the system keyboard with a sleek translucent **Floating Input Capsule** hovering directly above it (without auto-expanding the multi-row `F1–F12` panel):\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.13.1-exp.1/OpenUU-v0.13.1-exp.1-iOS-unsigned.ipa",
-          "size": 13307811,
+          "date": "2026-12-28T10:03:18Z",
+          "localizedDescription": "### English\n\n**Fixed tablet external keyboard Chinese IME candidate selection (`Space`) and Pinyin deletion (`Backspace`) across Android and iPadOS so IME keys are no longer leaked directly to the remote host, plus multi-word partial composition commits and includes all `v0.13.1-exp.1` updates.**\n\n#### 1. Tablet External Keyboard Chinese IME Fix (Android & iPadOS)\n- **Android Post-IME Physical Key Routing (`DirectRemoteImeEditText`, `AndroidRemoteInputMapper`).** Stopped intercepting `ACTION_DOWN` in `dispatchKeyEventPreIme` before Android's `ImeInputStage`, allowing external-keyboard Chinese IMEs (Sogou, Baidu, iFlytek, WeType, Huawei Celia, Xiaomi, Samsung, Gboard) that maintain Pinyin in their own floating candidate bar without setting a composing span to receive `Space` (candidate selection), `1..9`, `Backspace` (Pinyin deletion), `Enter` (English commit), `Esc`, `Arrows`, and `Shift` / `Ctrl+Space` first. Unconsumed keys fall through cleanly to `dispatchKeyEvent` (`ViewPostImeInputStage`) for remote forwarding, orphan post-IME `ACTION_UP` events are absorbed without losing focus, and `beginBatchEdit` / `endBatchEdit` + incremental prefix diffing (`evaluateSentinelBufferDiff`) support multi-character partial commits without resetting `Editable` mid-composition.\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.13.1-exp.2/OpenUU-v0.13.1-exp.2-iOS-unsigned.ipa",
+          "size": 13312890,
           "minOSVersion": "17.0"
         }
       ]
@@ -217,7 +217,7 @@
     }
   ],
   "_meta": {
-    "lastCheck": "2026-12-28T08:03:30Z",
+    "lastCheck": "2026-12-28T10:03:18Z",
     "note": "lastCheck 为自动任务最后检查时间；apps 内容有新版时才会更新版本"
   }
 }
