@@ -77,10 +77,10 @@
         {
           "version": "0.13.1",
           "buildVersion": "1301",
-          "date": "2026-12-28T10:03:18Z",
-          "localizedDescription": "### English\n\n**Fixed tablet external keyboard Chinese IME candidate selection (`Space`) and Pinyin deletion (`Backspace`) across Android and iPadOS so IME keys are no longer leaked directly to the remote host, plus multi-word partial composition commits and includes all `v0.13.1-exp.1` updates.**\n\n#### 1. Tablet External Keyboard Chinese IME Fix (Android & iPadOS)\n- **Android Post-IME Physical Key Routing (`DirectRemoteImeEditText`, `AndroidRemoteInputMapper`).** Stopped intercepting `ACTION_DOWN` in `dispatchKeyEventPreIme` before Android's `ImeInputStage`, allowing external-keyboard Chinese IMEs (Sogou, Baidu, iFlytek, WeType, Huawei Celia, Xiaomi, Samsung, Gboard) that maintain Pinyin in their own floating candidate bar without setting a composing span to receive `Space` (candidate selection), `1..9`, `Backspace` (Pinyin deletion), `Enter` (English commit), `Esc`, `Arrows`, and `Shift` / `Ctrl+Space` first. Unconsumed keys fall through cleanly to `dispatchKeyEvent` (`ViewPostImeInputStage`) for remote forwarding, orphan post-IME `ACTION_UP` events are absorbed without losing focus, and `beginBatchEdit` / `endBatchEdit` + incremental prefix diffing (`evaluateSentinelBufferDiff`) support multi-character partial commits without resetting `Editable` mid-composition.\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.13.1-exp.2/OpenUU-v0.13.1-exp.2-iOS-unsigned.ipa",
-          "size": 13312890,
+          "date": "2026-12-29T02:21:18Z",
+          "localizedDescription": "### English\n\n**Streamlined mobile remote input to pure direct pass-through (removing the `Floating Box / Direct` mode bar in favor of a compact `Shortcuts` pill), fixed false `I`-beam cursor detection & unwanted keyboard wakeup in mobile Trackpad (`Pointer`) mode, and cleared previously selected windows / Full Desktop on disconnect and reconnect.**\n\n#### 1. Pure Direct Pass-Through Mobile IME & Compact `Shortcuts` Pill (Android & iOS)\n- **Unified Direct Pass-Through Input (`RemoteWorkspaceView`, `RemoteWorkspaceViews`).** Removed the `Floating Box / Direct` staging draft bar so opening the keyboard immediately streams characters, Chinese IME phrases, voice dictation, `Backspace`, and `Return` directly to the remote host with zero extra UI chrome.\n- **Compact Floating `Shortcuts` Pill.** Added a minimal bottom-right floating pill (`⌨️ Shortcuts ^ | ⌄`) hovering above the system soft keyboard for one-tap expansion of the virtual shortcut panel (`Esc / Tab / ⌘ / ⌃ / ⌥ / ⇧ / Arrows / F1–F12`) or dismissing the soft keyboard without disturbing remote focus.\n\n#### 2. Fixed False `I`-Beam Detection & Unwanted Keyboard Popup in Trackpad (`Pointer`) Mode\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.13.1-exp.3/OpenUU-v0.13.1-exp.3-iOS-unsigned.ipa",
+          "size": 13289498,
           "minOSVersion": "17.0"
         }
       ]
@@ -217,7 +217,7 @@
     }
   ],
   "_meta": {
-    "lastCheck": "2026-12-29T00:13:23Z",
+    "lastCheck": "2026-12-29T02:21:18Z",
     "note": "lastCheck 为自动任务最后检查时间；apps 内容有新版时才会更新版本"
   }
 }
