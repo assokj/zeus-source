@@ -77,10 +77,10 @@
         {
           "version": "0.14.0",
           "buildVersion": "1400",
-          "date": "2026-12-31T02:22:43Z",
-          "localizedDescription": "### English\n\n**Beta preview introducing cloud-dispatched direct-IP backup relay nodes with per-node auth tokens & daily side-by-side comparison prompts, native macOS Remote File Manager folder drag-out / drop-in & live-video upload pacing, cross-platform key-hold auto-repeat & sticky modifier preservation, bidirectional `A → B → A` clipboard sync (#99), and macOS mouse release / double-click / WeChat 4.0 popover fixes.**\n\n#### 1. Cloud-Dispatched Backup Relays, Direct-IP Support & Daily Diff Prompt (All Platforms & Coord)\n- **Multi-Node Backup Relays & Direct-IP Normalization (`openuu-core`, `openuu-coord`, Cloudflare Worker).** Added support for multiple backup relay endpoints alongside the primary relay URL, including domain-free bare IPv4/IPv6 / `IP:port` addresses (automatically normalized to `http://` with doomed UDP `7842` QAD probes disabled on plain-HTTP relays). Both ends advertise their ordered `relay_urls` in coordination presence cards and Tickets so peers intersect and negotiate onto a shared relay node automatically.\n- **Inline Dual-Box Per-Node Auth Tokens.** Replaced the legacy global relay token field with widened inline `[ Endpoint / Bare IP ]  [ Per-Node Auth Token ]` dual-box inputs across macOS, Windows, Linux, iOS, and Android.\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.14.0-exp.1/OpenUU-v0.14.0-exp.1-iOS-unsigned.ipa",
-          "size": 13393803,
+          "date": "2026-12-31T08:03:31Z",
+          "localizedDescription": "### English\n\n**Beta update (`exp.2`) restoring instant WeChat / remote-app file drag-out detection (including Full Desktop mode), adding a live in-window visual drag follower (\"follows cursor\") before border handoff, and fixing 120Hz sub-pixel drag delta truncation & `file:///.file/id=...` file-reference URL extraction — alongside all `v0.14.0` Beta features (cloud direct-IP backup relays, native Remote File Manager folder drag-out/drop-in, key-hold auto-repeat, and `A → B → A` clipboard sync).**\n\n> **Important:** Please update **both the Controller and the Host** to `v0.14.0-exp.2` so the Host-side `.drag` pasteboard & sub-pixel drag fixes and Client-side visual drag follower work together seamlessly.\n\n#### What's New & Fixed in `v0.14.0-exp.2`\n- **Instant Drag-Out Pasteboard Probing & Full-Desktop Support (macOS Host, `InputInjector`).** Removed the outer-`56pt` edge gate and one-shot probe latch introduced in `exp.1` that caused WeChat file/image drag-outs to miss `.drag` detection or arrive after the cursor had already exited the proxy window; `.drag` probing now begins immediately on left-button drag (with re-armable `[35, 90, 180, 320] ms` polling waves) in both Single-Window Coherence and Full-Desktop modes.\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.14.0-exp.2/OpenUU-v0.14.0-exp.2-iOS-unsigned.ipa",
+          "size": 13393840,
           "minOSVersion": "17.0"
         }
       ]
@@ -217,7 +217,7 @@
     }
   ],
   "_meta": {
-    "lastCheck": "2026-12-31T06:02:20Z",
+    "lastCheck": "2026-12-31T08:03:31Z",
     "note": "lastCheck 为自动任务最后检查时间；apps 内容有新版时才会更新版本"
   }
 }
