@@ -77,10 +77,10 @@
         {
           "version": "0.14.0",
           "buildVersion": "1400",
-          "date": "2027-01-01T20:01:52Z",
-          "localizedDescription": "### English\n\n**Beta update (`exp.4`) fixing Full-Desktop remote window dragging, titlebar double-click zoom/enlarge, and live hover cursor synchronization on macOS & Windows Hosts — alongside localized macOS system click-through overlay filtering (`\"程序坞\"` / `\"通知中心\"` / `\"控制中心\"`) and all `v0.14.0` Beta features (Windows controller typing & lock-screen PIN/password input, WeChat / remote-app file drag-out & live in-window drag follower, cloud direct-IP backup relays, native Remote File Manager folder drag-out/drop-in, key-hold auto-repeat, and `A → B → A` clipboard sync).**\n\n> **Important:** Please update **the Host (and Controller)** to `v0.14.0-exp.4` so the macOS / Windows Host HID mouse event source and Full-Desktop live cursor sync fixes take effect.\n\n#### What's New & Fixed in `v0.14.0-exp.4`\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.14.0-exp.4/OpenUU-v0.14.0-exp.4-iOS-unsigned.ipa",
-          "size": 13393839,
+          "date": "2027-01-01T22:04:09Z",
+          "localizedDescription": "### English\n\n**Beta update (`exp.5`) resolving two remaining Full-Desktop window-dragging blockers discovered over real WAN Relay sessions: (1) Host-side WAN/relay packet-burst race between `mouseDown` and `mouseDragged` that caused Electron / Chromium / custom-titlebar windows (ChatGPT, VS Code, Chrome, Antigravity) to miss `SLSDragWindowRelativeToMouse` drag initiation, and (2) Controller-side top `HoverTitlebarView` overlap that covered top-aligned remote window titlebars (`Y = 30..64`) and the remote macOS Menu Bar — alongside all `v0.14.0` Beta features.**\n\n> **Important:** Please update **both the Host and the Controller** to `v0.14.0-exp.5` so both the Host-side WAN-burst drag-initiation pacing and the Controller-side unobstructed Full-Desktop top control bar take effect.\n\n#### What's New & Fixed in `v0.14.0-exp.5`\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.14.0-exp.5/OpenUU-v0.14.0-exp.5-iOS-unsigned.ipa",
+          "size": 13393838,
           "minOSVersion": "17.0"
         }
       ]
@@ -217,7 +217,7 @@
     }
   ],
   "_meta": {
-    "lastCheck": "2027-01-01T20:01:52Z",
+    "lastCheck": "2027-01-01T22:04:09Z",
     "note": "lastCheck 为自动任务最后检查时间；apps 内容有新版时才会更新版本"
   }
 }
