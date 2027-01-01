@@ -77,9 +77,9 @@
         {
           "version": "0.14.0",
           "buildVersion": "1400",
-          "date": "2027-01-01T16:03:40Z",
-          "localizedDescription": "### English\n\n**Beta update (`exp.3`) fixing two Windows keyboard typing regressions ([#109](https://github.com/onekb/OpenUU/issues/109)): restoring printable character & IME text commits on the Windows Controller (`ImeTextSink`), and fixing PIN / password typing on the Windows Host Lock Screen (`Winlogon` / `LogonUI.exe`) — alongside all `v0.14.0` Beta features (WeChat / remote-app file drag-out & live in-window drag follower, cloud direct-IP backup relays, native Remote File Manager folder drag-out/drop-in, key-hold auto-repeat, and `A → B → A` clipboard sync).**\n\n> **Important:** Please update **both the Controller and the Host** to `v0.14.0-exp.3` when controlling Windows devices so both the Controller-side `ImeTextSink` commit fix and Host-side `Winlogon` lock-screen hardware key injection take effect.\n\n#### What's New & Fixed in `v0.14.0-exp.3`\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.14.0-exp.3/OpenUU-v0.14.0-exp.3-iOS-unsigned.ipa",
+          "date": "2027-01-01T20:01:52Z",
+          "localizedDescription": "### English\n\n**Beta update (`exp.4`) fixing Full-Desktop remote window dragging, titlebar double-click zoom/enlarge, and live hover cursor synchronization on macOS & Windows Hosts — alongside localized macOS system click-through overlay filtering (`\"程序坞\"` / `\"通知中心\"` / `\"控制中心\"`) and all `v0.14.0` Beta features (Windows controller typing & lock-screen PIN/password input, WeChat / remote-app file drag-out & live in-window drag follower, cloud direct-IP backup relays, native Remote File Manager folder drag-out/drop-in, key-hold auto-repeat, and `A → B → A` clipboard sync).**\n\n> **Important:** Please update **the Host (and Controller)** to `v0.14.0-exp.4` so the macOS / Windows Host HID mouse event source and Full-Desktop live cursor sync fixes take effect.\n\n#### What's New & Fixed in `v0.14.0-exp.4`\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.14.0-exp.4/OpenUU-v0.14.0-exp.4-iOS-unsigned.ipa",
           "size": 13393839,
           "minOSVersion": "17.0"
         }
@@ -217,7 +217,7 @@
     }
   ],
   "_meta": {
-    "lastCheck": "2027-01-01T18:01:53Z",
+    "lastCheck": "2027-01-01T20:01:52Z",
     "note": "lastCheck 为自动任务最后检查时间；apps 内容有新版时才会更新版本"
   }
 }
