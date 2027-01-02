@@ -77,10 +77,10 @@
         {
           "version": "0.14.0",
           "buildVersion": "1400",
-          "date": "2027-01-02T08:02:19Z",
-          "localizedDescription": "### English\n\n**Beta update (`exp.6`) expanding mobile Snug View Density down to `40%–150%` (up to `~1075 pt` wide in portrait and `~2270 pt` wide in landscape), eliminating the Host physical-screen height ceiling clamp (`availH / ratio`) that previously froze window widening on laptops and QHD displays, raising the Host logical width ceiling to `3200 pt`, and scaling default terminal/code-editor font zoom automatically with view density — alongside all `v0.14.0` Beta features.**\n\n> **Important:** Please update **both the mobile Client (iOS / Android / Web) and the desktop Host (macOS / Windows / Linux)** to `v0.14.0-exp.6` for the full `40%` ultra-wide density range, `3200 pt` logical width cap, and density-adaptive editor/terminal font zoom.\n\n#### What's New & Improved in `v0.14.0-exp.6`\n- **Lower Mobile View Density Floor from `75%` to `40%` + One-Tap `Ultra 60%` Preset (`iOS`, `Android`, `Mobile Web`).** Mobile clients can now dial `View Density` all the way down to `40%` in `5%` steps (`~1075 pt` logical width on portrait phones and `~2270 pt` in landscape, vs the previous `75%` / `573 pt` limit), with a new one-tap **`Ultra 60%`** (`~717 pt` portrait) quick chip in the workspace layout popover (localized across all 10 UI languages) and **`Panorama 45%` / `Ultra 60%`** presets in Mobile Web.\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.14.0-exp.6/OpenUU-v0.14.0-exp.6-iOS-unsigned.ipa",
-          "size": 13397735,
+          "date": "2027-01-02T12:05:04Z",
+          "localizedDescription": "### English\n\n**Beta update (`exp.7`) adding full mobile modifier & combo-key support across iOS, Android, and Mobile Web — supporting multi-touch press-and-hold (`⌘ / ⌃ / ⌥ / ⇧`) for continuous keyboard chords, `⌘+Tab` App Switcher navigation, and modified mouse clicks/drags/scrolls, single-tap one-shot latch + double-tap modifier lock, direct shortcut pass-through under Chinese Pinyin / CJK soft keyboards without switching to English, and persistent held-modifier tracking across macOS, Windows, and Linux Hosts — alongside `40%–150%` ultra-wide mobile View Density (`exp.6`) and all `v0.14.0` Beta features.**\n\n> **Important:** Please update **both the mobile Client (iOS / Android / Web) and the desktop Host (macOS / Windows / Linux)** to `v0.14.0-exp.7` for true remote modifier key-down holding, Windows modified mouse/scroll injection, and CJK IME shortcut pass-through.\n\n#### What's New & Improved in `v0.14.0-exp.7`\n- **Multi-Touch Modifier Hold, Single-Tap One-Shot & Double-Tap Lock (`iOS`, `Android`, `Mobile Web`).** Upgraded mobile `⌘ / ⌃ / ⌥ / ⇧` keys from single-use sticky toggles to a unified 3-mode controller:\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.14.0-exp.7/OpenUU-v0.14.0-exp.7-iOS-unsigned.ipa",
+          "size": 13406744,
           "minOSVersion": "17.0"
         }
       ]
@@ -217,7 +217,7 @@
     }
   ],
   "_meta": {
-    "lastCheck": "2027-01-02T10:03:17Z",
+    "lastCheck": "2027-01-02T12:05:04Z",
     "note": "lastCheck 为自动任务最后检查时间；apps 内容有新版时才会更新版本"
   }
 }
