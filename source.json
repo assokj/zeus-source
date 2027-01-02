@@ -77,10 +77,10 @@
         {
           "version": "0.14.0",
           "buildVersion": "1400",
-          "date": "2027-01-01T22:04:09Z",
-          "localizedDescription": "### English\n\n**Beta update (`exp.5`) resolving two remaining Full-Desktop window-dragging blockers discovered over real WAN Relay sessions: (1) Host-side WAN/relay packet-burst race between `mouseDown` and `mouseDragged` that caused Electron / Chromium / custom-titlebar windows (ChatGPT, VS Code, Chrome, Antigravity) to miss `SLSDragWindowRelativeToMouse` drag initiation, and (2) Controller-side top `HoverTitlebarView` overlap that covered top-aligned remote window titlebars (`Y = 30..64`) and the remote macOS Menu Bar — alongside all `v0.14.0` Beta features.**\n\n> **Important:** Please update **both the Host and the Controller** to `v0.14.0-exp.5` so both the Host-side WAN-burst drag-initiation pacing and the Controller-side unobstructed Full-Desktop top control bar take effect.\n\n#### What's New & Fixed in `v0.14.0-exp.5`\n…",
-          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.14.0-exp.5/OpenUU-v0.14.0-exp.5-iOS-unsigned.ipa",
-          "size": 13393838,
+          "date": "2027-01-02T08:02:19Z",
+          "localizedDescription": "### English\n\n**Beta update (`exp.6`) expanding mobile Snug View Density down to `40%–150%` (up to `~1075 pt` wide in portrait and `~2270 pt` wide in landscape), eliminating the Host physical-screen height ceiling clamp (`availH / ratio`) that previously froze window widening on laptops and QHD displays, raising the Host logical width ceiling to `3200 pt`, and scaling default terminal/code-editor font zoom automatically with view density — alongside all `v0.14.0` Beta features.**\n\n> **Important:** Please update **both the mobile Client (iOS / Android / Web) and the desktop Host (macOS / Windows / Linux)** to `v0.14.0-exp.6` for the full `40%` ultra-wide density range, `3200 pt` logical width cap, and density-adaptive editor/terminal font zoom.\n\n#### What's New & Improved in `v0.14.0-exp.6`\n- **Lower Mobile View Density Floor from `75%` to `40%` + One-Tap `Ultra 60%` Preset (`iOS`, `Android`, `Mobile Web`).** Mobile clients can now dial `View Density` all the way down to `40%` in `5%` steps (`~1075 pt` logical width on portrait phones and `~2270 pt` in landscape, vs the previous `75%` / `573 pt` limit), with a new one-tap **`Ultra 60%`** (`~717 pt` portrait) quick chip in the workspace layout popover (localized across all 10 UI languages) and **`Panorama 45%` / `Ultra 60%`** presets in Mobile Web.\n…",
+          "downloadURL": "https://gh-proxy.com/https://github.com/onekb/OpenUU/releases/download/v0.14.0-exp.6/OpenUU-v0.14.0-exp.6-iOS-unsigned.ipa",
+          "size": 13397735,
           "minOSVersion": "17.0"
         }
       ]
@@ -217,7 +217,7 @@
     }
   ],
   "_meta": {
-    "lastCheck": "2027-01-02T06:01:01Z",
+    "lastCheck": "2027-01-02T08:02:19Z",
     "note": "lastCheck 为自动任务最后检查时间；apps 内容有新版时才会更新版本"
   }
 }
